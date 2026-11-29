@@ -82,16 +82,39 @@
 /* Status colours: site red for problems; green/orange are kept as status signals */
 .x-fail::before { background: #FF4255; }
 
-/* Embossed logo, same treatment as the home page header and footer */
+/* Embossed, glossy logo, same treatment as the home page header and footer */
+.site-masthead__brand,
+.pf .pf-logo { position: relative; line-height: 0; }
 .site-masthead__brand img,
 .pf .pf-logo img {
-  filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.7)) drop-shadow(4px 5px 4px rgba(0, 0, 0, 0.4));
-  transition: filter 0.25s ease, transform 0.25s ease;
+  filter:
+    drop-shadow(-1px -1px 0 rgba(255, 255, 255, 0.45))
+    drop-shadow(1px 1px 0 rgba(0, 0, 0, 0.55))
+    drop-shadow(2px 3px 0 rgba(0, 0, 0, 0.35))
+    drop-shadow(3px 6px 8px rgba(0, 0, 0, 0.35))
+    saturate(1.12) contrast(1.06);
+  transition: filter 0.3s ease, transform 0.3s ease;
 }
-.site-masthead__brand img:hover,
-.pf .pf-logo img:hover {
-  filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.8)) drop-shadow(5px 6px 5px rgba(0, 0, 0, 0.45));
-  transform: translateY(-1px);
+.site-masthead__brand::after,
+.pf .pf-logo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, rgba(255,255,255,0) 35%, rgba(255,255,255,0.55) 48%, rgba(255,255,255,0) 60%) -150% 0 / 250% 100% no-repeat,
+    linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.15) 44%, rgba(255,255,255,0) 46%);
+  -webkit-mask: url("https://www.pcpulses.com/pc-builder-india/Logo-1.png") center / cover no-repeat;
+          mask: url("https://www.pcpulses.com/pc-builder-india/Logo-1.png") center / cover no-repeat;
+  transition: background-position 0.9s ease;
+}
+.site-masthead__brand:hover::after,
+.pf .pf-logo:hover::after { background-position: 250% 0, 0 0; }
+.site-masthead__brand:hover img,
+.pf .pf-logo:hover img { transform: translateY(-1px); }
+@media (prefers-reduced-motion: reduce) {
+  .site-masthead__brand img, .pf .pf-logo img,
+  .site-masthead__brand::after, .pf .pf-logo::after { transition: none; }
 }
 
 /* Tablet: site kit sets H3 22px, H4 18px */
@@ -118,4 +141,36 @@
   margin-inline: auto;
   padding: 12px var(--gutter) 40px;
   gap: 16px;
+}
+
+/* ==========================================================================
+   Compact footer: about 20% shorter. Every font size is unchanged; only
+   spacing, the logo, the field and the icon sizes are reduced.
+   ========================================================================== */
+.site-footer.pf { padding-top: 56px; }
+.pf .pf-brand { padding-right: 40px; }
+.pf .pf-logo { width: 136px; margin-bottom: 12px; }
+.pf .pf-about { margin-bottom: 18px; line-height: 1.45; }
+.pf .pf-contact li { gap: 12px; margin-bottom: 8px; line-height: 1.45; }
+.pf .pf-contact svg { margin-top: 3px; }
+.pf h2 { margin-bottom: 16px; }
+.pf .pf-col li { margin-bottom: 8px; }
+.pf .pf-col a { gap: 10px; line-height: 1.45; }
+.pf .pf-form label { margin-bottom: 10px; }
+.pf .pf-field { height: 46px; padding: 4px 4px 4px 0; }
+.pf .pf-mail { width: 42px; margin: -4px 0; }
+.pf .pf-field input { padding: 0 14px; }
+.pf .pf-field button { padding: 0 16px; }
+.pf .pf-note { margin: 12px 0 16px; line-height: 1.45; }
+.pf .site-social { gap: 14px; }
+.pf .site-social__icon { width: 38px; height: 38px; }
+.pf .site-social__icon svg { width: 16px; height: 16px; }
+.pf .pf-bottom { margin-top: 32px; padding: 16px 0 20px; }
+@media (max-width: 1024px) {
+  .pf .pf-grid { gap: 28px 24px; }
+}
+@media (max-width: 600px) {
+  .site-footer.pf { padding-top: 36px; }
+  .pf .pf-grid { gap: 20px; }
+  .pf .pf-bottom { gap: 4px; margin-top: 24px; padding: 14px 0 18px; }
 }
