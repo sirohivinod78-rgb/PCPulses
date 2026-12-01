@@ -306,6 +306,128 @@ textarea, select {
   border-radius: var(--pcp-radius-sm);
 }
 .wp-block-table { overflow: hidden; }
+
+/* ==========================================================================
+   PC Pulses: home page blog ("Latest from the Pulse" look) with filter pills
+   ========================================================================== */
+
+/* --- Section header ------------------------------------------------------ */
+.elementor-102 .elementor-element-32811d4e,
+.elementor-102 .elementor-element-73cd9f8f,
+.elementor-102 .elementor-element-2d7feaa1 { text-align: left !important; }
+.elementor-102 .elementor-element-32811d4e .elementor-heading-title,
+.elementor-102 .elementor-element-73cd9f8f .elementor-heading-title { text-align: left !important; }
+.elementor-102 .elementor-element-32811d4e .elementor-heading-title { display: inline-flex; align-items: center; gap: 10px; }
+.elementor-102 .elementor-element-32811d4e .elementor-heading-title::before { content: ""; width: 24px; height: 2px; border-radius: 2px; background: #FF4255; }
+.elementor-102 .elementor-element-2d7feaa1 { max-width: 560px; margin-right: auto; }
+.elementor-102 .elementor-element-2d7feaa1 > .elementor-widget-container { padding-left: 0 !important; padding-right: 0 !important; }
+.elementor-102 .elementor-element-2d7feaa1 p { margin: 0; text-align: left !important; }
+
+/* --- Filter pills -------------------------------------------------------- */
+.elementor-102 .elementor-element-3a030aed .elementor-widget-wrap { position: relative; }
+.elementor-102 .elementor-widget-html:has(.pcp-blog-filter) { position: absolute; top: 55px; right: 10px; width: auto; margin: 0 !important; }
+.pcp-blog-filter { display: flex; gap: 10px; }
+.pcp-blog-filter button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 22px; border-radius: 999px !important;
+  border: 1px solid #CBCBCB; background: #FFFFFF; color: #272B36;
+  font-family: "Inter", Arial, sans-serif; font-size: 15px; font-weight: 600; line-height: 1;
+  white-space: nowrap; cursor: pointer; box-shadow: none; text-transform: none; letter-spacing: 0;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.pcp-blog-filter button:hover { border-color: #272B36; background: #FFFFFF; color: #272B36; }
+.pcp-blog-filter button.is-active { background: #272B36; border-color: #272B36; color: #FFFFFF; }
+.pcp-blog-filter button:focus-visible { outline: 2px solid #FF4255; outline-offset: 2px; }
+
+/* --- Card grid (one Blog Posts widget, 3 across) ------------------------- */
+.elementor-102 .elementor-element-55d5779f .elementor-column > .elementor-element-populated { padding: 0; margin: 0 !important; }
+.elementor-102 .elementor-element-55d5779f .elementor-widget-elementskit-blog-posts { width: 100%; }
+.elementor-102 .elementor-element-55d5779f .post-items {
+  display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0 !important;
+}
+.elementor-102 .elementor-element-55d5779f .post-item {
+  max-width: none !important; width: auto !important; flex: none !important; padding: 0 !important; margin: 0 !important;
+}
+.elementor-102 .elementor-element-55d5779f .post-item[hidden] { display: none !important; }
+.pcp-blog-empty { grid-column: 1 / -1; margin: 0; padding: 32px; text-align: center; color: #7A7A7A; border: 1px dashed #E6E6E6; border-radius: 14px; }
+
+/* --- Card ---------------------------------------------------------------- */
+.elementor-102 .elementor-element-55d5779f .elementskit-post-image-card {
+  display: flex !important; flex-direction: column; height: 100%;
+  background: #FFFFFF !important; border: 1px solid #E6E6E6; border-radius: 14px !important;
+  overflow: hidden; box-shadow: 0 1px 2px rgba(39, 43, 54, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.elementor-102 .elementor-element-55d5779f .elementskit-post-image-card:hover { transform: translateY(-3px); border-color: #FFD0D5; box-shadow: 0 12px 28px rgba(39, 43, 54, 0.10); }
+.elementor-102 .elementor-element-55d5779f .elementskit-entry-header { margin: 0; }
+.elementor-102 .elementor-element-55d5779f .elementskit-entry-thumb {
+  display: block; aspect-ratio: 16 / 9; border-radius: 0 !important; overflow: hidden;
+  background: linear-gradient(135deg, #FFE9EC 0%, #FFF4F5 100%);
+}
+.elementor-102 .elementor-element-55d5779f .post-item:nth-child(3n+2) .elementskit-entry-thumb { background: linear-gradient(135deg, #E3F6F2 0%, #F3FBF9 100%); }
+.elementor-102 .elementor-element-55d5779f .post-item:nth-child(3n+3) .elementskit-entry-thumb { background: linear-gradient(135deg, #FFEEE2 0%, #FFF7F1 100%); }
+.elementor-102 .elementor-element-55d5779f .elementskit-entry-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0 !important; transition: transform 0.5s ease; }
+.elementor-102 .elementor-element-55d5779f .elementskit-post-image-card:hover .elementskit-entry-thumb img { transform: scale(1.03); }
+
+.elementor-102 .elementor-element-55d5779f .elementskit-post-body {
+  display: grid !important; grid-template-columns: auto 1fr;
+  grid-template-areas: "cat cat" "title title" "author date";
+  align-items: center; align-content: start; column-gap: 14px; row-gap: 10px;
+  padding: 16px 18px 18px !important; flex: 1;
+}
+.elementor-102 .elementor-element-55d5779f .post-meta-list { display: contents !important; }
+.elementor-102 .elementor-element-55d5779f .post-meta-list > span { margin: 0 !important; }
+.elementor-102 .elementor-element-55d5779f .post-meta-list i { display: none; }
+.elementor-102 .elementor-element-55d5779f .post-cat {
+  grid-area: cat; justify-self: start; padding: 3px 10px; border-radius: 999px;
+  background: #FFE9EC; color: #D92D43;
+  font-family: "Inter", Arial, sans-serif; font-size: 11px; font-weight: 600;
+  letter-spacing: 0.8px; text-transform: uppercase; line-height: 1.5;
+}
+.elementor-102 .elementor-element-55d5779f .post-meta-list .post-cat a { color: #D92D43 !important; font: inherit !important; letter-spacing: inherit; }
+.elementor-102 .elementor-element-55d5779f .entry-title { grid-area: title; margin: 0 !important; }
+.elementor-102 .elementor-element-55d5779f .entry-title a { color: #272B36 !important; transition: color 0.2s ease; }
+.elementor-102 .elementor-element-55d5779f .elementskit-post-image-card:hover .entry-title a { color: #FF4255 !important; }
+.elementor-102 .elementor-element-55d5779f .meta-author { grid-area: author; display: inline-flex !important; align-items: center; gap: 8px; }
+.elementor-102 .elementor-element-55d5779f .meta-author .author-img { margin: 0 !important; box-shadow: none !important; line-height: 0; }
+.elementor-102 .elementor-element-55d5779f .meta-author .author-img img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+.elementor-102 .elementor-element-55d5779f .meta-author,
+.elementor-102 .elementor-element-55d5779f .meta-author a,
+.elementor-102 .elementor-element-55d5779f .meta-date,
+.elementor-102 .elementor-element-55d5779f .meta-date-text { color: #7A7A7A !important; font-size: 13px !important; }
+.elementor-102 .elementor-element-55d5779f .meta-date { grid-area: date; }
+.elementor-102 .elementor-element-55d5779f .elementskit-post-body > p,
+.elementor-102 .elementor-element-55d5779f .btn-wraper { display: none !important; }
+
+/* --- Tablet and phone ---------------------------------------------------- */
+@media (max-width: 1024px) {
+  .elementor-102 .elementor-widget-html:has(.pcp-blog-filter) { position: static; margin-top: 16px !important; }
+  .pcp-blog-filter { overflow-x: auto; scrollbar-width: none; }
+  .pcp-blog-filter::-webkit-scrollbar { display: none; }
+  .elementor-102 .elementor-element-55d5779f .post-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .elementor-102 .elementor-element-55d5779f .post-items { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .elementor-102 .elementor-element-55d5779f .elementskit-post-image-card,
+  .elementor-102 .elementor-element-55d5779f .elementskit-entry-thumb img { transition: none; }
+}
+
+/* PC Pulses: center the hero play icon inside its circle */
+.elementor-102 .elementor-element-3322b278 .ekit-video-popup-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  line-height: 1 !important;
+  padding: 0 !important;
+}
+.elementor-102 .elementor-element-3322b278 .ekit-video-popup-btn > i,
+.elementor-102 .elementor-element-3322b278 .ekit-video-popup-btn > svg {
+  display: block;
+  line-height: 1 !important;
+  margin: 0 0 0 2px !important; /* a triangle looks centered when nudged slightly right */
+}
 </style>
 </head>
 <body class="wp-singular page-template page-template-elementor_header_footer page page-id-190 wp-embed-responsive wp-theme-hello-elementor angie-default jkit-color-scheme hello-elementor-default elementor-default elementor-template-full-width elementor-kit-8 elementor-page elementor-page-190">
@@ -783,8 +905,8 @@ textarea, select {
 				<div class="elementor-element elementor-element-1cec3fcf elementor-widget elementor-widget-elementskit-mail-chimp" data-id="1cec3fcf" data-element_type="widget" data-e-type="widget" data-widget_type="elementskit-mail-chimp.default">
 				<div class="elementor-widget-container">
 					<div class="ekit-wid-con">		<div class="ekit-mail-chimp">
-		<form method="post" class="ekit-mailChimpForm" data-listed="" data-success-message="Successfully listed this email" data-success-opt-in-message="" data-nonce="65db08ffb6">
-			<input type="hidden" name="form_config" value="eyJleHBpcmVzIjoxNzk2MTM4MzcyLCJsaXN0IjoiIiwib3B0X2luIjoibm8iLCJmaWVsZHMiOlsiZW1haWwiXX0=.fc20b765bb283e3783a9b69c9da9f241fed94a06384864cc330760d31d7c412f">
+		<form method="post" class="ekit-mailChimpForm" data-listed="" data-success-message="Successfully listed this email" data-success-opt-in-message="" data-nonce="8c3c04b13f">
+			<input type="hidden" name="form_config" value="eyJleHBpcmVzIjoxNzk2Mjk5Mjc0LCJsaXN0IjoiIiwib3B0X2luIjoibm8iLCJmaWVsZHMiOlsiZW1haWwiXX0=.5c3898b5d0dfa6df722273dd577f1d6814a936e530004a909edbef80971ef475">
 
 				<div class="elementskit_form_wraper elementskit_inline_form">
 				        <div class="elementskit_input_wraper elementskit_input_container key-0">
@@ -893,18 +1015,18 @@ jQuery.uiBackCompat = true;
 </script>
 <script id="jquery-ui-core-js" src="https://www.pcpulses.com/wp-includes/js/jquery/ui/core.min.js?ver=1.14.2"></script>
 <script id="elementor-frontend-js-before">
-var elementorFrontendConfig = {"environmentMode":{"edit":false,"wpPreview":false,"isScriptDebug":false},"i18n":{"shareOnFacebook":"Share on Facebook","shareOnX":"Share on X","pinIt":"Pin it","download":"Download","downloadImage":"Download image","fullscreen":"Fullscreen","zoom":"Zoom","share":"Share","playVideo":"Play Video","previous":"Previous","next":"Next","close":"Close","a11yCarouselPrevSlideMessage":"Previous slide","a11yCarouselNextSlideMessage":"Next slide","a11yCarouselFirstSlideMessage":"This is the first slide","a11yCarouselLastSlideMessage":"This is the last slide","a11yCarouselPaginationBulletMessage":"Go to slide"},"is_rtl":false,"breakpoints":{"xs":0,"sm":480,"md":768,"lg":1025,"xl":1440,"xxl":1600},"responsive":{"breakpoints":{"mobile":{"label":"Mobile Portrait","value":767,"default_value":767,"direction":"max","is_enabled":true},"mobile_extra":{"label":"Mobile Landscape","value":880,"default_value":880,"direction":"max","is_enabled":false},"tablet":{"label":"Tablet Portrait","value":1024,"default_value":1024,"direction":"max","is_enabled":true},"tablet_extra":{"label":"Tablet Landscape","value":1200,"default_value":1200,"direction":"max","is_enabled":false},"laptop":{"label":"Laptop","value":1366,"default_value":1366,"direction":"max","is_enabled":false},"widescreen":{"label":"Widescreen","value":2400,"default_value":2400,"direction":"min","is_enabled":false}},"hasCustomBreakpoints":false},"version":"4.4.2","is_static":false,"experimentalFeatures":{"e_font_icon_svg":true,"additional_custom_breakpoints":true,"container":true,"theme_builder_v2":true,"hello-theme-header-footer":true,"e_mcp_revision_snapshots":true,"nested-elements":true,"e_atomic_elements":true,"e_opt_in_v4":true,"import-export-customization":true,"e_pro_atomic_form":true,"e_pro_collection_loop":true},"urls":{"assets":"https:\/\/www.pcpulses.com\/wp-content\/plugins\/elementor\/assets\/","ajaxurl":"https:\/\/www.pcpulses.com\/wp-admin\/admin-ajax.php","uploadUrl":"https:\/\/www.pcpulses.com\/wp-content\/uploads"},"nonces":{"floatingButtonsClickTracking":"bfd9256fd4","atomicFormsSendForm":"5a83621bff"},"swiperClass":"swiper","settings":{"page":[],"editorPreferences":[]},"kit":{"active_breakpoints":["viewport_mobile","viewport_tablet"],"global_image_lightbox":"yes","lightbox_enable_counter":"yes","lightbox_enable_fullscreen":"yes","lightbox_enable_zoom":"yes","lightbox_enable_share":"yes","lightbox_title_src":"title","lightbox_description_src":"description","hello_header_logo_type":"title","hello_header_menu_layout":"horizontal","hello_footer_logo_type":"logo"},"post":{"id":190,"title":"Blog%20%E2%80%93%20PCPulses","excerpt":"","featuredImage":false}};
+var elementorFrontendConfig = {"environmentMode":{"edit":false,"wpPreview":false,"isScriptDebug":false},"i18n":{"shareOnFacebook":"Share on Facebook","shareOnX":"Share on X","pinIt":"Pin it","download":"Download","downloadImage":"Download image","fullscreen":"Fullscreen","zoom":"Zoom","share":"Share","playVideo":"Play Video","previous":"Previous","next":"Next","close":"Close","a11yCarouselPrevSlideMessage":"Previous slide","a11yCarouselNextSlideMessage":"Next slide","a11yCarouselFirstSlideMessage":"This is the first slide","a11yCarouselLastSlideMessage":"This is the last slide","a11yCarouselPaginationBulletMessage":"Go to slide"},"is_rtl":false,"breakpoints":{"xs":0,"sm":480,"md":768,"lg":1025,"xl":1440,"xxl":1600},"responsive":{"breakpoints":{"mobile":{"label":"Mobile Portrait","value":767,"default_value":767,"direction":"max","is_enabled":true},"mobile_extra":{"label":"Mobile Landscape","value":880,"default_value":880,"direction":"max","is_enabled":false},"tablet":{"label":"Tablet Portrait","value":1024,"default_value":1024,"direction":"max","is_enabled":true},"tablet_extra":{"label":"Tablet Landscape","value":1200,"default_value":1200,"direction":"max","is_enabled":false},"laptop":{"label":"Laptop","value":1366,"default_value":1366,"direction":"max","is_enabled":false},"widescreen":{"label":"Widescreen","value":2400,"default_value":2400,"direction":"min","is_enabled":false}},"hasCustomBreakpoints":false},"version":"4.4.2","is_static":false,"experimentalFeatures":{"e_font_icon_svg":true,"additional_custom_breakpoints":true,"container":true,"theme_builder_v2":true,"hello-theme-header-footer":true,"e_mcp_revision_snapshots":true,"nested-elements":true,"e_atomic_elements":true,"e_opt_in_v4":true,"import-export-customization":true,"e_pro_atomic_form":true,"e_pro_collection_loop":true},"urls":{"assets":"https:\/\/www.pcpulses.com\/wp-content\/plugins\/elementor\/assets\/","ajaxurl":"https:\/\/www.pcpulses.com\/wp-admin\/admin-ajax.php","uploadUrl":"https:\/\/www.pcpulses.com\/wp-content\/uploads"},"nonces":{"floatingButtonsClickTracking":"bc668c5f34","atomicFormsSendForm":"09f142c7aa"},"swiperClass":"swiper","settings":{"page":[],"editorPreferences":[]},"kit":{"active_breakpoints":["viewport_mobile","viewport_tablet"],"global_image_lightbox":"yes","lightbox_enable_counter":"yes","lightbox_enable_fullscreen":"yes","lightbox_enable_zoom":"yes","lightbox_enable_share":"yes","lightbox_title_src":"title","lightbox_description_src":"description","hello_header_logo_type":"title","hello_header_menu_layout":"horizontal","hello_footer_logo_type":"logo"},"post":{"id":190,"title":"Blog%20%E2%80%93%20PCPulses","excerpt":"","featuredImage":false}};
 //# sourceURL=elementor-frontend-js-before
 </script>
 <script id="elementor-frontend-js" src="https://www.pcpulses.com/wp-content/plugins/elementor/assets/js/frontend.min.js?ver=4.4.2"></script>
 <script id="elementor-frontend-js-after">
-var jkit_ajax_url = "https://www.pcpulses.com/?jkit-ajax-request=jkit_elements", jkit_nonce = "1d78b21857";
+var jkit_ajax_url = "https://www.pcpulses.com/?jkit-ajax-request=jkit_elements", jkit_nonce = "a12c141f13";
 //# sourceURL=elementor-frontend-js-after
 </script>
 <script id="imagesloaded-js" src="https://www.pcpulses.com/wp-includes/js/imagesloaded.min.js?ver=5.0.0"></script>
 <script id="ekit-masonry-js" src="https://www.pcpulses.com/wp-content/plugins/elementskit-lite/widgets/init/assets/js/ekit-masonry.js?ver=4.2.0"></script>
 <script id="ekit-core-js-extra">
-var ekit_config = {"ajaxurl":"https://www.pcpulses.com/wp-admin/admin-ajax.php","nonce":"dff55b5923","i18n":{"video_frame":"Video player","close":"Close","slider_prev":"Previous slide","slider_next":"Next slide","slider_first":"This is the first slide","slider_last":"This is the last slide","slider_bullet":"Go to slide {{index}}"}};
+var ekit_config = {"ajaxurl":"https://www.pcpulses.com/wp-admin/admin-ajax.php","nonce":"1e4f65e87c","i18n":{"video_frame":"Video player","close":"Close","slider_prev":"Previous slide","slider_next":"Next slide","slider_first":"This is the first slide","slider_last":"This is the last slide","slider_bullet":"Go to slide {{index}}"}};
 //# sourceURL=ekit-core-js-extra
 </script>
 <script id="ekit-core-js" src="https://www.pcpulses.com/wp-content/plugins/elementskit-lite/widgets/init/assets/js/widgets/core.js?ver=4.2.0"></script>
@@ -933,7 +1055,7 @@ var mf = {"postType":"page","minMsg1":"Minimum length should be ","Msg2":" chara
 <script id="ekit-nav-menu-js" src="https://www.pcpulses.com/wp-content/plugins/elementskit-lite/widgets/init/assets/js/widgets/nav-menu.js?ver=4.2.0"></script>
 <script id="ekit-mailchimp-js" src="https://www.pcpulses.com/wp-content/plugins/elementskit-lite/widgets/init/assets/js/mail-chimp.js?ver=4.2.0"></script>
 <script id="elementor-pro-frontend-js-before">
-var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/www.pcpulses.com\/wp-admin\/admin-ajax.php","nonce":"351eb6a088","urls":{"assets":"https:\/\/www.pcpulses.com\/wp-content\/plugins\/pro-elements\/assets\/","rest":"https:\/\/www.pcpulses.com\/wp-json\/"},"settings":{"lazy_load_background_images":false},"popup":{"hasPopUps":false},"shareButtonsNetworks":{"facebook":{"title":"Facebook","has_counter":true},"twitter":{"title":"Twitter"},"linkedin":{"title":"LinkedIn","has_counter":true},"pinterest":{"title":"Pinterest","has_counter":true},"reddit":{"title":"Reddit","has_counter":true},"vk":{"title":"VK","has_counter":true},"odnoklassniki":{"title":"OK","has_counter":true},"tumblr":{"title":"Tumblr"},"digg":{"title":"Digg"},"skype":{"title":"Skype"},"stumbleupon":{"title":"StumbleUpon","has_counter":true},"mix":{"title":"Mix"},"telegram":{"title":"Telegram"},"pocket":{"title":"Pocket","has_counter":true},"xing":{"title":"XING","has_counter":true},"whatsapp":{"title":"WhatsApp"},"email":{"title":"Email"},"print":{"title":"Print"},"x-twitter":{"title":"X"},"threads":{"title":"Threads"}},"facebook_sdk":{"lang":"en_US","app_id":""},"lottie":{"defaultAnimationUrl":"https:\/\/www.pcpulses.com\/wp-content\/plugins\/pro-elements\/modules\/lottie\/assets\/animations\/default.json"}};
+var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/www.pcpulses.com\/wp-admin\/admin-ajax.php","nonce":"99667b056c","urls":{"assets":"https:\/\/www.pcpulses.com\/wp-content\/plugins\/pro-elements\/assets\/","rest":"https:\/\/www.pcpulses.com\/wp-json\/"},"settings":{"lazy_load_background_images":false},"popup":{"hasPopUps":false},"shareButtonsNetworks":{"facebook":{"title":"Facebook","has_counter":true},"twitter":{"title":"Twitter"},"linkedin":{"title":"LinkedIn","has_counter":true},"pinterest":{"title":"Pinterest","has_counter":true},"reddit":{"title":"Reddit","has_counter":true},"vk":{"title":"VK","has_counter":true},"odnoklassniki":{"title":"OK","has_counter":true},"tumblr":{"title":"Tumblr"},"digg":{"title":"Digg"},"skype":{"title":"Skype"},"stumbleupon":{"title":"StumbleUpon","has_counter":true},"mix":{"title":"Mix"},"telegram":{"title":"Telegram"},"pocket":{"title":"Pocket","has_counter":true},"xing":{"title":"XING","has_counter":true},"whatsapp":{"title":"WhatsApp"},"email":{"title":"Email"},"print":{"title":"Print"},"x-twitter":{"title":"X"},"threads":{"title":"Threads"}},"facebook_sdk":{"lang":"en_US","app_id":""},"lottie":{"defaultAnimationUrl":"https:\/\/www.pcpulses.com\/wp-content\/plugins\/pro-elements\/modules\/lottie\/assets\/animations\/default.json"}};
 //# sourceURL=elementor-pro-frontend-js-before
 </script>
 <script id="elementor-pro-frontend-js" src="https://www.pcpulses.com/wp-content/plugins/pro-elements/assets/js/frontend.min.js?ver=4.4.0"></script>
