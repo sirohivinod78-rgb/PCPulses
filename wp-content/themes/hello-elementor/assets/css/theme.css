@@ -96,6 +96,391 @@ body.page-id-190 .elementor-element-75459af1 {
 	background-image: url("https://www.pcpulses.com/wp-content/uploads/2025/02/architect-team-discussing-on-blueprints.jpg") !important;
 }
 
+body.page-id-190 .elementor-element-5231b3b2 > .elementor-container {
+	display: grid !important;
+	grid-template-columns: minmax(0, 1fr) 320px;
+	gap: 36px;
+	align-items: start;
+}
+
+body.page-id-190 .elementor-element-5231b3b2 > .elementor-container > .elementor-column {
+	width: auto !important;
+	max-width: none !important;
+	min-width: 0;
+	flex: initial !important;
+}
+
+body.page-id-190 .elementor-element-551ada1b > .elementor-widget-wrap {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+body.page-id-190 .elementor-element-5d95c60 .post-items {
+	display: grid !important;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 22px;
+	margin: 0;
+}
+
+body.page-id-190 .elementor-element-5d95c60 .post-item {
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	padding: 0;
+}
+
+body.page-id-190 .elementor-element-5d95c60 .elementskit-post-image-card {
+	display: grid !important;
+	grid-template-columns: minmax(200px, 34%) minmax(0, 1fr);
+	align-items: stretch;
+	overflow: hidden;
+	border: 1px solid #e8e8e8;
+	border-radius: 14px;
+	background: #fff;
+	box-shadow: 0 4px 18px rgb(0 0 0 / 5%);
+}
+
+body.page-id-190 .elementor-element-5d95c60 .elementskit-entry-header {
+	min-width: 0;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+}
+
+body.page-id-190 .elementor-element-5d95c60 .elementskit-entry-thumb {
+	display: block;
+	width: 100%;
+	height: 100%;
+	min-height: 230px;
+	margin: 0 !important;
+	overflow: hidden;
+	padding: 0 !important;
+	border-radius: 0;
+}
+
+body.page-id-190 .elementor-element-5d95c60 .elementskit-entry-thumb img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	min-height: 230px;
+	object-fit: cover;
+}
+
+body.page-id-190 .elementor-element-5d95c60 .elementskit-post-body {
+	display: flex;
+	min-width: 0;
+	flex-direction: column;
+	justify-content: center;
+	padding: 24px 28px !important;
+	background: #fff;
+	color: #4b5563;
+}
+
+body.page-id-190 .elementor-element-5d95c60 .elementskit-post-body .post-meta-list {
+	margin-bottom: 12px;
+	color: #6b7280;
+	font-size: 13px;
+}
+
+body.page-id-190 .elementor-element-5d95c60 .elementskit-post-body .entry-title {
+	margin: 0 0 12px;
+	font-size: 23px;
+	line-height: 1.3;
+}
+
+body.page-id-190 .elementor-element-5d95c60 .elementskit-post-body .entry-title a {
+	color: #1f2937;
+}
+
+body.page-id-190 .elementor-element-5d95c60 .elementskit-post-body > p {
+	margin: 0 0 16px;
+	color: #596273;
+	line-height: 1.65;
+}
+
+body.page-id-190 .elementor-element-5d95c60 .elementskit-post-footer .btn-wraper {
+	margin-top: 0;
+}
+
+body.page-id-190 .elementor-element-247bc3d0,
+body.page-id-190 .elementor-element-69d6ddf5 {
+	border: 1px solid #e8e8e8;
+	border-radius: 14px;
+	background: #fff;
+	box-shadow: 0 4px 18px rgb(0 0 0 / 5%);
+}
+
+body.page-id-190 .elementor-element-247bc3d0 > .elementor-container > .elementor-column > .elementor-widget-wrap,
+body.page-id-190 .elementor-element-69d6ddf5 > .elementor-container > .elementor-column > .elementor-widget-wrap {
+	padding: 22px;
+}
+
+body.page-id-190 .elementor-element-247bc3d0 .elementor-heading-title,
+body.page-id-190 .elementor-element-69d6ddf5 .elementor-heading-title,
+body.page-id-190 .blog-search-widget h3 {
+	margin: 0 0 16px;
+	color: #1f2937;
+	font-size: 20px;
+	font-weight: 700;
+}
+
+body.page-id-190 .blog-search-widget {
+	padding: 22px;
+	border: 1px solid #e8e8e8;
+	border-radius: 14px;
+	background: #fff;
+	box-shadow: 0 4px 18px rgb(0 0 0 / 5%);
+}
+
+body.page-id-190 .blog-search {
+	display: flex;
+	gap: 8px;
+}
+
+body.page-id-190 .blog-search input {
+	box-sizing: border-box;
+	min-width: 0;
+	height: 44px;
+	flex: 1 1 auto;
+	padding: 0 14px;
+	border: 1px solid #ddd;
+	border-radius: 999px;
+}
+
+body.page-id-190 .blog-search button {
+	min-height: 44px;
+	flex: 0 0 auto;
+	padding: 0 16px;
+	border: 0;
+	border-radius: 999px;
+	background: #e53935;
+	color: #fff;
+	cursor: pointer;
+}
+
+body.page-id-190 .blog-category-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+body.page-id-190 .blog-category-list li {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	align-items: center;
+	padding: 10px 0;
+	border-bottom: 1px solid #eee;
+}
+
+body.page-id-190 .blog-category-list li:last-child {
+	padding-bottom: 0;
+	border-bottom: 0;
+}
+
+body.page-id-190 .blog-category-list a {
+	color: #374151;
+	text-decoration: none;
+}
+
+body.page-id-190 .blog-category-count {
+	display: inline-grid;
+	min-width: 28px;
+	height: 28px;
+	place-items: center;
+	border-radius: 999px;
+	background: #f2f2f2;
+	color: #374151;
+	font-size: 13px;
+}
+
+body.page-id-190 .elementor-element-44e1eec8 .ekit-post-list-wrapper {
+	margin: 0;
+	padding: 0;
+	counter-reset: blog-popular;
+	list-style: none;
+}
+
+body.page-id-190 .elementor-element-44e1eec8 .elementor-icon-list-item {
+	position: relative;
+	padding: 12px 0 12px 40px;
+	border-bottom: 1px solid #eee;
+	counter-increment: blog-popular;
+}
+
+body.page-id-190 .elementor-element-44e1eec8 .elementor-icon-list-item:last-child {
+	padding-bottom: 0;
+	border-bottom: 0;
+}
+
+body.page-id-190 .elementor-element-44e1eec8 .elementor-icon-list-item::before {
+	position: absolute;
+	top: 14px;
+	left: 0;
+	color: #e53935;
+	content: counter(blog-popular, decimal-leading-zero);
+	font-size: 18px;
+	font-weight: 700;
+}
+
+body.page-id-190 .elementor-element-44e1eec8 .elementor-icon-list-item > a {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	color: #374151;
+	text-decoration: none;
+}
+
+body.page-id-190 .elementor-element-44e1eec8 .elementor-icon-list-item img {
+	width: 58px;
+	height: 54px;
+	flex: 0 0 58px;
+	border-radius: 8px;
+	object-fit: cover;
+}
+
+body.page-id-190 .elementor-element-44e1eec8 .meta-lists {
+	display: none;
+}
+
+body.page-id-190 .elementor-element-44e1eec8 .elementor-icon-list-text {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	font-size: 14px;
+	line-height: 1.45;
+}
+
 body.page-id-190 .elementor-element-58241059 {
-	background-image: url("https://www.pcpulses.com/wp-content/uploads/2025/02/handsome-businessman-working.jpg") !important;
+	border-radius: 16px;
+	background: #202b3c !important;
+	background-image: none !important;
+	box-shadow: none;
+	color: #fff;
+}
+
+body.page-id-190 .elementor-element-58241059 .elementor-background-overlay {
+	display: none;
+}
+
+body.page-id-190 .elementor-element-58241059 > .elementor-container > .elementor-column > .elementor-widget-wrap {
+	padding: 24px;
+}
+
+body.page-id-190 .elementor-element-58241059 .elementor-heading-title {
+	margin-bottom: 10px;
+	color: #fff;
+	font-size: 22px;
+}
+
+body.page-id-190 .elementor-element-58241059 .elementor-widget-text-editor,
+body.page-id-190 .elementor-element-58241059 .elementor-widget-text-editor p {
+	margin-bottom: 16px;
+	color: #e5e7eb;
+}
+
+body.page-id-190 .elementor-element-58241059 .elementskit_input_label {
+	display: block;
+	margin-bottom: 8px;
+	color: #e5e7eb;
+	font-size: 14px;
+}
+
+body.page-id-190 .blog-newsletter-form,
+body.page-id-190 .blog-newsletter-form .elementor-widget-container,
+body.page-id-190 .blog-newsletter-form .ekit-wid-con,
+body.page-id-190 .blog-newsletter-form .ekit-mail-chimp,
+body.page-id-190 .blog-newsletter-form .ekit-mailChimpForm,
+body.page-id-190 .blog-newsletter-form .elementskit_form_wraper {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+}
+
+body.page-id-190 .blog-newsletter-form .elementskit_inline_form {
+	display: flex;
+	height: auto !important;
+	flex-direction: column;
+	align-items: stretch !important;
+	gap: 10px !important;
+}
+
+body.page-id-190 .blog-newsletter-form .elementskit_inline_form::before {
+	display: none;
+}
+
+body.page-id-190 .blog-newsletter-form .elementskit_input_container {
+	width: 100%;
+	flex: 0 0 auto !important;
+}
+
+body.page-id-190 .blog-newsletter-form .elementskit_input_group {
+	width: 100%;
+	height: 46px;
+	border-radius: 999px;
+	background: #fff;
+}
+
+body.page-id-190 .blog-newsletter-form .elementskit_input_group_prepend,
+body.page-id-190 .blog-newsletter-form .elementskit_input_group_text {
+	height: 46px;
+}
+
+body.page-id-190 .blog-newsletter-form input[type="email"] {
+	width: auto !important;
+	min-width: 0;
+	flex: 1 1 0% !important;
+}
+
+body.page-id-190 .blog-newsletter-form .ekit_submit_input_holder {
+	width: 100% !important;
+	height: auto !important;
+	align-self: stretch !important;
+	padding: 0 !important;
+}
+
+body.page-id-190 .blog-newsletter-form .ekit-mailChimpForm .ekit_submit_input_holder .ekit-mail-submit {
+	width: 100% !important;
+	max-width: 100% !important;
+	height: 42px;
+	min-height: 42px;
+	flex: 1 1 auto !important;
+}
+
+@media (max-width: 900px) {
+	body.page-id-190 .elementor-element-5231b3b2 > .elementor-container {
+		grid-template-columns: minmax(0, 1fr) 280px;
+		gap: 24px;
+	}
+
+	body.page-id-190 .elementor-element-5d95c60 .elementskit-post-image-card {
+		grid-template-columns: minmax(180px, 34%) minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 767px) {
+	body.page-id-190 .elementor-element-5231b3b2 > .elementor-container {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	body.page-id-190 .elementor-element-5d95c60 .elementskit-post-image-card {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	body.page-id-190 .elementor-element-5d95c60 .elementskit-entry-thumb,
+	body.page-id-190 .elementor-element-5d95c60 .elementskit-entry-thumb img {
+		height: auto;
+		min-height: 0;
+		aspect-ratio: 16 / 9;
+	}
+
+	body.page-id-190 .elementor-element-5d95c60 .elementskit-post-body {
+		padding: 20px !important;
+	}
+
+	body.page-id-190 .elementor-element-5d95c60 .elementskit-post-body .entry-title {
+		font-size: 20px;
+	}
 }
