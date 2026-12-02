@@ -544,6 +544,13 @@ body.single-post.pcp-article-redesign .elementor-location-header .elementor-elem
 	object-fit: contain;
 }
 
+body.single-post.pcp-article-redesign .elementor-location-header .elementor-element-2f8dfac3 img[src$="/Logo-1.png"] {
+	width: min(160px, 30vw) !important;
+	height: min(44px, 8.25vw) !important;
+	object-fit: cover;
+	object-position: center;
+}
+
 body.single-post.pcp-article-redesign .elementor-location-header .ekit-menu-nav-link {
 	color: #fff !important;
 }
