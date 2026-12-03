@@ -583,7 +583,7 @@ textarea, select {
 	(function () {
 		var frame = document.getElementById("pcp-builder-1");
 		if (!frame) { return; }
-		var css = "\n\t\t.pc-builder-embedded .site-masthead,\n\t\t.pc-builder-embedded .site-footer { display: none !important; }\n\t\t.pc-builder-embedded .page { padding-top: 0 !important; }\n\t\t.pc-builder-embedded .page .main .hero {\n\t\t\tdisplay: grid !important;\n\t\t\tmargin-top: 0 !important;\n\t\t\tpadding-top: calc(var(--pcp-wp-header, 96px) + 40px) !important;\n\t\t}\n\t\t@media (max-width: 767px) {\n\t\t\t.pc-builder-embedded .page .main .hero { padding-top: calc(var(--pcp-wp-header, 80px) + 24px) !important; }\n\t\t}\n\t";
+		var css = "\n\t\t.pc-builder-embedded .site-masthead,\n\t\t.pc-builder-embedded .site-footer { display: none !important; }\n\t\t.pc-builder-embedded .page { padding-top: 0 !important; }\n\t\t\/* Banner height matches the Home banner at every screen size. *\/\n\t\t.pc-builder-embedded { --pcp-banner-h: 481px; }\n\t\t@media (max-width: 1024px) { .pc-builder-embedded { --pcp-banner-h: 428px; } }\n\t\t@media (max-width: 767px)  { .pc-builder-embedded { --pcp-banner-h: 311px; } }\n\t\t@media (max-width: 480px)  { .pc-builder-embedded { --pcp-banner-h: 378px; } }\n\t\t.pc-builder-embedded .page .main .hero {\n\t\t\tdisplay: grid !important;\n\t\t\tbox-sizing: border-box !important;\n\t\t\tmargin-top: 0 !important;\n\t\t\tmin-height: var(--pcp-banner-h) !important;\n\t\t\theight: auto !important;\n\t\t\tpadding-top: calc(var(--pcp-wp-header, 95px) + 24px) !important;\n\t\t\tpadding-bottom: 24px !important;\n\t\t\talign-content: center !important;\n\t\t\talign-items: center !important;\n\t\t}\n\t\t@media (max-width: 767px) {\n\t\t\t.pc-builder-embedded .page .main .hero {\n\t\t\t\tpadding-top: calc(var(--pcp-wp-header, 74px) + 20px) !important;\n\t\t\t\tpadding-bottom: 20px !important;\n\t\t\t\tgap: 16px !important;\n\t\t\t}\n\t\t\t.pc-builder-embedded .page .main .hero__img { display: none !important; }\n\t\t}\n\t";
 		document.body.classList.add("pcp-builder-page");
 
 		function headerHeight() {
@@ -775,7 +775,7 @@ textarea, select {
 				<div class="elementor-widget-container">
 					<div class="ekit-wid-con">		<div class="ekit-mail-chimp">
 		<form method="post" class="ekit-mailChimpForm" data-listed="" data-success-message="Successfully listed this email" data-success-opt-in-message="" data-nonce="a13ba468c2">
-			<input type="hidden" name="form_config" value="eyJleHBpcmVzIjoxNzk2NDkxMzkzLCJsaXN0IjoiIiwib3B0X2luIjoibm8iLCJmaWVsZHMiOlsiZW1haWwiXX0=.d8d33e113f9c672187b9ca2897ffda8aa62d50188527f2419718d3adab67ead8">
+			<input type="hidden" name="form_config" value="eyJleHBpcmVzIjoxNzk2NDkyMTM0LCJsaXN0IjoiIiwib3B0X2luIjoibm8iLCJmaWVsZHMiOlsiZW1haWwiXX0=.8d5e733473d831a15d92050a4629c631b35bec7d500a4b9a46877468e38839bb">
 
 				<div class="elementskit_form_wraper elementskit_inline_form">
 				        <div class="elementskit_input_wraper elementskit_input_container key-0">
