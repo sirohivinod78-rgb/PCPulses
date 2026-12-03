@@ -130,11 +130,10 @@
   .page .head__sub { font-size: 14px; }
 }
 
-/* Embedded in WordPress via [pc_pulses_builder_app] (?embed=1): the WordPress page supplies the header, banner and footer */
+/* Embedded in WordPress via [pc_pulses_builder_app] (?embed=1): the WordPress page supplies the header and footer */
 .pc-builder-embedded body { overflow-x: clip; }
 .pc-builder-embedded .site-masthead,
-.pc-builder-embedded .site-footer,
-.pc-builder-embedded .page .main .hero { display: none !important; }
+.pc-builder-embedded .site-footer { display: none !important; }
 .pc-builder-embedded .page {
   width: 100%;
   max-width: var(--page-max);
