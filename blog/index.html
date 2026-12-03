@@ -112,6 +112,13 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <link rel="canonical" href="https://www.pcpulses.com/blog/">
 <link rel="shortlink" href="https://www.pcpulses.com/?p=190">
 	<style id="pcp-builder-page-css">
+	/* Header logo: out of the row's flow on every page, so the header is 95px (74px under 1025px) everywhere, as on Home. */
+	.elementor-location-header .elementor-element-17dac1c6 .elementor-element-2f8dfac3 {
+		position: absolute; top: 50%; left: 10px; right: 0; width: auto; transform: translateY(-50%);
+	}
+	@media (max-width: 1024px) {
+		.elementor-location-header .elementor-element-17dac1c6 .elementor-element-2f8dfac3 { left: 20px; }
+	}
 	html:not(:has(#wpadminbar)), body.pcp-builder-page { margin-top: 0 !important; padding-top: 0 !important; }
 	body.pcp-builder-page { position: relative; overflow-x: clip; margin: 0 !important; }
 	body.pcp-builder-page .site-main,
@@ -860,7 +867,7 @@ textarea, select {
 				<div class="elementor-widget-container">
 					<div class="ekit-wid-con">		<div class="ekit-mail-chimp">
 		<form method="post" class="ekit-mailChimpForm" data-listed="" data-success-message="Successfully listed this email" data-success-opt-in-message="" data-nonce="a13ba468c2">
-			<input type="hidden" name="form_config" value="eyJleHBpcmVzIjoxNzk2NDg5MTE2LCJsaXN0IjoiIiwib3B0X2luIjoibm8iLCJmaWVsZHMiOlsiZW1haWwiXX0=.27090b58d5f71915bdd860af70ce15c02d3030f88c5d22f791baf95b68cca11f">
+			<input type="hidden" name="form_config" value="eyJleHBpcmVzIjoxNzk2NDkwNzMzLCJsaXN0IjoiIiwib3B0X2luIjoibm8iLCJmaWVsZHMiOlsiZW1haWwiXX0=.66eec78561ec0c2f8a8a16fca3844412f04b12174fc04487203a8084696bc073">
 
 				<div class="elementskit_form_wraper elementskit_inline_form">
 				        <div class="elementskit_input_wraper elementskit_input_container key-0">
@@ -1027,7 +1034,7 @@ textarea, select {
 				<div class="elementor-widget-container">
 					<div class="ekit-wid-con">		<div class="ekit-mail-chimp">
 		<form method="post" class="ekit-mailChimpForm" data-listed="" data-success-message="Successfully listed this email" data-success-opt-in-message="" data-nonce="a13ba468c2">
-			<input type="hidden" name="form_config" value="eyJleHBpcmVzIjoxNzk2NDg5MTE2LCJsaXN0IjoiIiwib3B0X2luIjoibm8iLCJmaWVsZHMiOlsiZW1haWwiXX0=.27090b58d5f71915bdd860af70ce15c02d3030f88c5d22f791baf95b68cca11f">
+			<input type="hidden" name="form_config" value="eyJleHBpcmVzIjoxNzk2NDkwNzMzLCJsaXN0IjoiIiwib3B0X2luIjoibm8iLCJmaWVsZHMiOlsiZW1haWwiXX0=.66eec78561ec0c2f8a8a16fca3844412f04b12174fc04487203a8084696bc073">
 
 				<div class="elementskit_form_wraper elementskit_inline_form">
 				        <div class="elementskit_input_wraper elementskit_input_container key-0">

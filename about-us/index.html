@@ -126,6 +126,13 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <link rel="canonical" href="https://www.pcpulses.com/about-us/">
 <link rel="shortlink" href="https://www.pcpulses.com/?p=104">
 	<style id="pcp-builder-page-css">
+	/* Header logo: out of the row's flow on every page, so the header is 95px (74px under 1025px) everywhere, as on Home. */
+	.elementor-location-header .elementor-element-17dac1c6 .elementor-element-2f8dfac3 {
+		position: absolute; top: 50%; left: 10px; right: 0; width: auto; transform: translateY(-50%);
+	}
+	@media (max-width: 1024px) {
+		.elementor-location-header .elementor-element-17dac1c6 .elementor-element-2f8dfac3 { left: 20px; }
+	}
 	html:not(:has(#wpadminbar)), body.pcp-builder-page { margin-top: 0 !important; padding-top: 0 !important; }
 	body.pcp-builder-page { position: relative; overflow-x: clip; margin: 0 !important; }
 	body.pcp-builder-page .site-main,
@@ -1095,7 +1102,7 @@ Got a suggestion, question, or product you'd like us to review? </p>
 				<div class="elementor-widget-container">
 					<div class="ekit-wid-con">		<div class="ekit-mail-chimp">
 		<form method="post" class="ekit-mailChimpForm" data-listed="" data-success-message="Successfully listed this email" data-success-opt-in-message="" data-nonce="a13ba468c2">
-			<input type="hidden" name="form_config" value="eyJleHBpcmVzIjoxNzk2NDg5MTE0LCJsaXN0IjoiIiwib3B0X2luIjoibm8iLCJmaWVsZHMiOlsiZW1haWwiXX0=.86e82c83b09936252a935826155d8d6a6a5fee0e6d06f7b2e247619472119381">
+			<input type="hidden" name="form_config" value="eyJleHBpcmVzIjoxNzk2NDkwNzMxLCJsaXN0IjoiIiwib3B0X2luIjoibm8iLCJmaWVsZHMiOlsiZW1haWwiXX0=.e2be1b60972fa2aa3a9007cf434448451b4238db7b35acb9c21353d6b1a0666b">
 
 				<div class="elementskit_form_wraper elementskit_inline_form">
 				        <div class="elementskit_input_wraper elementskit_input_container key-0">

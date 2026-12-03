@@ -88,6 +88,13 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <link rel="https://api.w.org/" href="https://www.pcpulses.com/wp-json/"><link rel="alternate" title="JSON" type="application/json" href="https://www.pcpulses.com/wp-json/wp/v2/tags/11"><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.pcpulses.com/xmlrpc.php?rsd">
 <meta name="generator" content="WordPress 7.1.5">
 	<style id="pcp-builder-page-css">
+	/* Header logo: out of the row's flow on every page, so the header is 95px (74px under 1025px) everywhere, as on Home. */
+	.elementor-location-header .elementor-element-17dac1c6 .elementor-element-2f8dfac3 {
+		position: absolute; top: 50%; left: 10px; right: 0; width: auto; transform: translateY(-50%);
+	}
+	@media (max-width: 1024px) {
+		.elementor-location-header .elementor-element-17dac1c6 .elementor-element-2f8dfac3 { left: 20px; }
+	}
 	html:not(:has(#wpadminbar)), body.pcp-builder-page { margin-top: 0 !important; padding-top: 0 !important; }
 	body.pcp-builder-page { position: relative; overflow-x: clip; margin: 0 !important; }
 	body.pcp-builder-page .site-main,
@@ -697,7 +704,7 @@ textarea, select {
 				<div class="elementor-widget-container">
 					<div class="ekit-wid-con">		<div class="ekit-mail-chimp">
 		<form method="post" class="ekit-mailChimpForm" data-listed="" data-success-message="Successfully listed this email" data-success-opt-in-message="" data-nonce="a13ba468c2">
-			<input type="hidden" name="form_config" value="eyJleHBpcmVzIjoxNzk2NDg5MTgwLCJsaXN0IjoiIiwib3B0X2luIjoibm8iLCJmaWVsZHMiOlsiZW1haWwiXX0=.84fe4d5fc316d31e7441efe23ae807a06118b2ec2fded3f8db86a8a6bc386c80">
+			<input type="hidden" name="form_config" value="eyJleHBpcmVzIjoxNzk2NDkwODAxLCJsaXN0IjoiIiwib3B0X2luIjoibm8iLCJmaWVsZHMiOlsiZW1haWwiXX0=.ff00fb08eb587b3af6ec4ae7b64aa0afb95779c1ab4b1c560413a8272679b217">
 
 				<div class="elementskit_form_wraper elementskit_inline_form">
 				        <div class="elementskit_input_wraper elementskit_input_container key-0">
