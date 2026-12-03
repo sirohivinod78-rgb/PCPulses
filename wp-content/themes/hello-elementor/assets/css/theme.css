@@ -555,11 +555,13 @@ body.single-post.pcp-article-redesign .elementor-location-header .ekit-menu-nav-
 	color: #fff !important;
 }
 
-body.single-post.pcp-article-redesign .elementor-location-single {
+body.single-post.pcp-article-redesign .elementor-location-single,
+body.single-post.pcp-article-redesign .site-main {
 	display: block;
 	width: 100%;
 	max-width: none;
 	margin: 0;
+	padding: 0;
 }
 
 body.single-post.pcp-article-redesign .pcp-article-hero {
@@ -731,10 +733,6 @@ body.single-post.pcp-article-redesign .pcp-article-content {
 	color: #41454d;
 	font-size: 15px;
 	line-height: 1.8;
-}
-
-body.single-post.pcp-article-redesign .pcp-article-content > h2:first-of-type {
-	display: none;
 }
 
 body.single-post.pcp-article-redesign .pcp-article-content h2 {
