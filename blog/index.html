@@ -447,6 +447,52 @@ textarea, select {
   line-height: 1 !important;
   margin: 0 0 0 2px !important; /* a triangle looks centered when nudged slightly right */
 }
+
+/* PC Pulses: footer logo, embossed and glossy like the header (works on every page's footer) */
+.elementor-location-footer .elementor-widget-image:has(img[src*="Logo-1"]) .elementor-widget-container {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  line-height: 0;
+}
+.elementor-location-footer .elementor-widget-image img[src*="Logo-1"] {
+  display: block;
+  width: 172px !important;
+  max-width: 100%;
+  height: auto !important;
+  aspect-ratio: 431 / 110;
+  object-fit: cover;
+  object-position: center;
+  filter:
+    drop-shadow(-1px -1px 0 rgba(255, 255, 255, 0.45))
+    drop-shadow(1px 1px 0 rgba(0, 0, 0, 0.55))
+    drop-shadow(2px 3px 0 rgba(0, 0, 0, 0.35))
+    drop-shadow(3px 6px 8px rgba(0, 0, 0, 0.35))
+    saturate(1.12) contrast(1.06) !important;
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+.elementor-location-footer .elementor-widget-image:has(img[src*="Logo-1"]) .elementor-widget-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: auto;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, rgba(255,255,255,0) 35%, rgba(255,255,255,0.55) 48%, rgba(255,255,255,0) 60%) -150% 0 / 250% 100% no-repeat,
+    linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.15) 44%, rgba(255,255,255,0) 46%);
+  -webkit-mask: url("https://www.pcpulses.com/wp-content/uploads/2025/02/Logo-1.png") center / cover no-repeat;
+          mask: url("https://www.pcpulses.com/wp-content/uploads/2025/02/Logo-1.png") center / cover no-repeat;
+  transition: background-position 0.9s ease;
+}
+.elementor-location-footer .elementor-widget-image:has(img[src*="Logo-1"]):hover .elementor-widget-container::after {
+  background-position: 250% 0, 0 0;
+}
+.elementor-location-footer .elementor-widget-image:hover img[src*="Logo-1"] {
+  transform: translateY(-1px);
+}
+@media (max-width: 767px) {
+  .elementor-location-footer .elementor-widget-image img[src*="Logo-1"] { width: 150px !important; }
+}
 </style>
 </head>
 <body class="wp-singular page-template page-template-elementor_header_footer page page-id-190 wp-embed-responsive wp-theme-hello-elementor jkit-color-scheme hello-elementor-default elementor-default elementor-template-full-width elementor-kit-8 elementor-page elementor-page-190">
@@ -786,7 +832,7 @@ textarea, select {
 				<div class="elementor-widget-container">
 					<div class="ekit-wid-con">		<div class="ekit-mail-chimp">
 		<form method="post" class="ekit-mailChimpForm" data-listed="" data-success-message="Successfully listed this email" data-success-opt-in-message="" data-nonce="14cbf65a20">
-			<input type="hidden" name="form_config" value="eyJleHBpcmVzIjoxNzk2NDY2OTg1LCJsaXN0IjoiIiwib3B0X2luIjoibm8iLCJmaWVsZHMiOlsiZW1haWwiXX0=.11714910dbf55ec6cb43c85917fc7312b8a4825f6611da7776474a12a2284de4">
+			<input type="hidden" name="form_config" value="eyJleHBpcmVzIjoxNzk2NDY3NTAyLCJsaXN0IjoiIiwib3B0X2luIjoibm8iLCJmaWVsZHMiOlsiZW1haWwiXX0=.af0d9bbfc8aa35a2c50529ff8782ceb76d177aa7c7eeaa47d21f9bb4975208d9">
 
 				<div class="elementskit_form_wraper elementskit_inline_form">
 				        <div class="elementskit_input_wraper elementskit_input_container key-0">
@@ -953,7 +999,7 @@ textarea, select {
 				<div class="elementor-widget-container">
 					<div class="ekit-wid-con">		<div class="ekit-mail-chimp">
 		<form method="post" class="ekit-mailChimpForm" data-listed="" data-success-message="Successfully listed this email" data-success-opt-in-message="" data-nonce="14cbf65a20">
-			<input type="hidden" name="form_config" value="eyJleHBpcmVzIjoxNzk2NDY2OTg1LCJsaXN0IjoiIiwib3B0X2luIjoibm8iLCJmaWVsZHMiOlsiZW1haWwiXX0=.11714910dbf55ec6cb43c85917fc7312b8a4825f6611da7776474a12a2284de4">
+			<input type="hidden" name="form_config" value="eyJleHBpcmVzIjoxNzk2NDY3NTAyLCJsaXN0IjoiIiwib3B0X2luIjoibm8iLCJmaWVsZHMiOlsiZW1haWwiXX0=.af0d9bbfc8aa35a2c50529ff8782ceb76d177aa7c7eeaa47d21f9bb4975208d9">
 
 				<div class="elementskit_form_wraper elementskit_inline_form">
 				        <div class="elementskit_input_wraper elementskit_input_container key-0">

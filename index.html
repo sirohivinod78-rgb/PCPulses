@@ -63,7 +63,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <link rel="stylesheet" id="e-animation-float-css" href="https://www.pcpulses.com/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-float.min.css?ver=4.4.2" media="all">
 <link rel="stylesheet" id="mediaelement-css" href="https://www.pcpulses.com/wp-includes/js/mediaelement/mediaelementplayer-legacy.min.css?ver=4.2.17" media="all">
 <link rel="stylesheet" id="wp-mediaelement-css" href="https://www.pcpulses.com/wp-includes/js/mediaelement/wp-mediaelement.min.css?ver=7.1.5" media="all">
-<link rel="stylesheet" id="magnific-popup-css" href="https://www.pcpulses.com/wp-content/plugins/elementskit-lite/assets/libs/magnific-popup/magnific-popup.css?ver=1796294124" media="all">
+<link rel="stylesheet" id="magnific-popup-css" href="https://www.pcpulses.com/wp-content/plugins/elementskit-lite/assets/libs/magnific-popup/magnific-popup.css?ver=1796294614" media="all">
 <link rel="stylesheet" id="ekit-widget-common-css" href="https://www.pcpulses.com/wp-content/plugins/elementskit-lite/widgets/init/assets/css/common.css?ver=4.3.0" media="all">
 <link rel="stylesheet" id="ekit-video-css" href="https://www.pcpulses.com/wp-content/plugins/elementskit-lite/widgets/init/assets/css/video.css?ver=4.3.0" media="all">
 <link rel="stylesheet" id="swiper-css" href="https://www.pcpulses.com/wp-content/plugins/elementor/assets/lib/swiper/v8/css/swiper.min.css?ver=8.4.5" media="all">
@@ -466,6 +466,52 @@ textarea, select {
   display: block;
   line-height: 1 !important;
   margin: 0 0 0 2px !important; /* a triangle looks centered when nudged slightly right */
+}
+
+/* PC Pulses: footer logo, embossed and glossy like the header (works on every page's footer) */
+.elementor-location-footer .elementor-widget-image:has(img[src*="Logo-1"]) .elementor-widget-container {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  line-height: 0;
+}
+.elementor-location-footer .elementor-widget-image img[src*="Logo-1"] {
+  display: block;
+  width: 172px !important;
+  max-width: 100%;
+  height: auto !important;
+  aspect-ratio: 431 / 110;
+  object-fit: cover;
+  object-position: center;
+  filter:
+    drop-shadow(-1px -1px 0 rgba(255, 255, 255, 0.45))
+    drop-shadow(1px 1px 0 rgba(0, 0, 0, 0.55))
+    drop-shadow(2px 3px 0 rgba(0, 0, 0, 0.35))
+    drop-shadow(3px 6px 8px rgba(0, 0, 0, 0.35))
+    saturate(1.12) contrast(1.06) !important;
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+.elementor-location-footer .elementor-widget-image:has(img[src*="Logo-1"]) .elementor-widget-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: auto;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, rgba(255,255,255,0) 35%, rgba(255,255,255,0.55) 48%, rgba(255,255,255,0) 60%) -150% 0 / 250% 100% no-repeat,
+    linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.15) 44%, rgba(255,255,255,0) 46%);
+  -webkit-mask: url("https://www.pcpulses.com/wp-content/uploads/2025/02/Logo-1.png") center / cover no-repeat;
+          mask: url("https://www.pcpulses.com/wp-content/uploads/2025/02/Logo-1.png") center / cover no-repeat;
+  transition: background-position 0.9s ease;
+}
+.elementor-location-footer .elementor-widget-image:has(img[src*="Logo-1"]):hover .elementor-widget-container::after {
+  background-position: 250% 0, 0 0;
+}
+.elementor-location-footer .elementor-widget-image:hover img[src*="Logo-1"] {
+  transform: translateY(-1px);
+}
+@media (max-width: 767px) {
+  .elementor-location-footer .elementor-widget-image img[src*="Logo-1"] { width: 150px !important; }
 }
 </style>
 </head>
@@ -1148,7 +1194,7 @@ How to Choose the Right GPU for Your Needs</p>
 				<div class="elementor-widget-container">
 					<div class="ekit-wid-con">		<div class="ekit-mail-chimp">
 		<form method="post" class="ekit-mailChimpForm" data-listed="" data-success-message="Successfully listed this email" data-success-opt-in-message="" data-nonce="14cbf65a20">
-			<input type="hidden" name="form_config" value="eyJleHBpcmVzIjoxNzk2NDY2OTI1LCJsaXN0IjoiIiwib3B0X2luIjoibm8iLCJmaWVsZHMiOlsiZW1haWwiXX0=.13dca905ee5224b78e3039f11c589361ac11f66c93ba3f134dbc58d0990ea566">
+			<input type="hidden" name="form_config" value="eyJleHBpcmVzIjoxNzk2NDY3NDE1LCJsaXN0IjoiIiwib3B0X2luIjoibm8iLCJmaWVsZHMiOlsiZW1haWwiXX0=.0a0f23ec7b0bd145e371dc42bfe0a04c07cdf334beef0aede558ea16cd0838d8">
 
 				<div class="elementskit_form_wraper elementskit_inline_form">
 				        <div class="elementskit_input_wraper elementskit_input_container key-0">
