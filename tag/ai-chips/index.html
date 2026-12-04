@@ -505,7 +505,61 @@ textarea, select {
 
 
 </style>
-</head>
+<style id="pcp-logo-pulse">
+.pcp-pulse-host { position: relative; }
+.pcp-pulse {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+  -webkit-clip-path: inset(0 100% 0 0);
+          clip-path: inset(0 100% 0 0);
+  animation: pcp-pulse-trace 2.8s linear infinite;
+}
+/* Draw left to right, hold, erase left to right, short rest. */
+@keyframes pcp-pulse-trace {
+  0%   { -webkit-clip-path: inset(0 100% 0 0); clip-path: inset(0 100% 0 0); }
+  40%  { -webkit-clip-path: inset(0 0 0 0);    clip-path: inset(0 0 0 0); }
+  55%  { -webkit-clip-path: inset(0 0 0 0);    clip-path: inset(0 0 0 0); }
+  90%  { -webkit-clip-path: inset(0 0 0 100%); clip-path: inset(0 0 0 100%); }
+  100% { -webkit-clip-path: inset(0 0 0 100%); clip-path: inset(0 0 0 100%); }
+}
+/* Bright pen tip that leads the line while it draws. */
+.pcp-pulse__tip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 10%;
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,235,238,0.9) 70%, #fff 100%);
+  transform: translateX(-100%);
+  animation: pcp-pulse-tip 2.8s linear infinite;
+}
+@keyframes pcp-pulse-tip {
+  0%   { transform: translateX(-100%); opacity: 1; }
+  40%  { transform: translateX(900%);  opacity: 1; }
+  41%  { opacity: 0; }
+  100% { transform: translateX(900%);  opacity: 0; }
+}
+/* The gloss layer (pc-pulses-logo-gloss.php) gets the same cut, so no ghost of the line stays behind. */
+html body .elementor-widget-image .elementor-widget-container.pcp-pulse-gloss.pcp-pulse-gloss.pcp-pulse-gloss::after {
+  -webkit-mask: var(--pcp-logo-mask) center / cover no-repeat, linear-gradient(#000 0 0) var(--pcp-cut-x) var(--pcp-cut-y) / var(--pcp-cut-w) var(--pcp-cut-h) no-repeat !important;
+          mask: var(--pcp-logo-mask) center / cover no-repeat, linear-gradient(#000 0 0) var(--pcp-cut-x) var(--pcp-cut-y) / var(--pcp-cut-w) var(--pcp-cut-h) no-repeat !important;
+  -webkit-mask-composite: source-out !important;
+          mask-composite: subtract !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .elementor-widget-image .elementor-widget-container.pcp-pulse-gloss.pcp-pulse-gloss.pcp-pulse-gloss::after {
+    -webkit-mask: var(--pcp-logo-mask) center / cover no-repeat !important;
+            mask: var(--pcp-logo-mask) center / cover no-repeat !important;
+  }
+  .pcp-pulse { display: none; }
+  img.pcp-pulse-img { -webkit-mask: none !important; mask: none !important; }
+}
+</style>
+	</head>
 <body class="archive tag tag-ai-chips tag-15 wp-embed-responsive wp-theme-hello-elementor jkit-color-scheme hello-elementor-default elementor-default elementor-kit-8">
 
 
@@ -704,7 +758,7 @@ textarea, select {
 				<div class="elementor-widget-container">
 					<div class="ekit-wid-con">		<div class="ekit-mail-chimp">
 		<form method="post" class="ekit-mailChimpForm" data-listed="" data-success-message="Successfully listed this email" data-success-opt-in-message="" data-nonce="697d752ddb">
-			<input type="hidden" name="form_config" value="eyJleHBpcmVzIjoxNzk2NTY2NTIwLCJsaXN0IjoiIiwib3B0X2luIjoibm8iLCJmaWVsZHMiOlsiZW1haWwiXX0=.f8965d65d83f13302f131d9998fe2ad249cd558aadf96e3e96789dec1938aed2">
+			<input type="hidden" name="form_config" value="eyJleHBpcmVzIjoxNzk2NTczMjk4LCJsaXN0IjoiIiwib3B0X2luIjoibm8iLCJmaWVsZHMiOlsiZW1haWwiXX0=.0566ccf52909185c1378b46e87e439b01a20cd149457222ec1f1ae93d783a495">
 
 				<div class="elementskit_form_wraper elementskit_inline_form">
 				        <div class="elementskit_input_wraper elementskit_input_container key-0">
@@ -863,6 +917,105 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 		}
 	})();
 	</script>
+	<script id="pcp-logo-pulse-js">
+(function () {
+  // Where the pulse line sits inside Logo-1.png (500 x 500 px).
+  var NAT = 500, LINE = { x: 41, y: 206, w: 99, h: 46 };
+
+  function contentBox(img) {
+    // The rendered picture inside the <img> box, allowing for object-fit and object-position.
+    var cs = getComputedStyle(img);
+    var bw = img.clientWidth, bh = img.clientHeight;
+    var nw = img.naturalWidth || NAT, nh = img.naturalHeight || NAT;
+    var fit = cs.objectFit, sx = bw / nw, sy = bh / nh, s;
+    if (fit === 'cover') { s = Math.max(sx, sy); sx = sy = s; }
+    else if (fit === 'contain' || fit === 'scale-down') { s = Math.min(sx, sy); if (fit === 'scale-down') { s = Math.min(s, 1); } sx = sy = s; }
+    else if (fit === 'none') { sx = sy = 1; }
+    var pos = (cs.objectPosition || '50% 50%').split(' ');
+    function off(v, free) { return v && v.indexOf('%') > -1 ? free * parseFloat(v) / 100 : (parseFloat(v) || free / 2); }
+    var rw = nw * sx, rh = nh * sy;
+    return { left: off(pos[0], bw - rw), top: off(pos[1], bh - rh), sx: sx * nw / NAT, sy: sy * nh / NAT };
+  }
+
+  function place(img, el) {
+    var host = el.parentNode;
+    if (!img.complete || !img.clientWidth) { return; }
+    var b = contentBox(img);
+    var ir = img.getBoundingClientRect(), hr = host.getBoundingClientRect();
+    var ox = ir.left - hr.left + img.clientLeft + b.left;
+    var oy = ir.top - hr.top + img.clientTop + b.top;
+    var x = ox + LINE.x * b.sx, y = oy + LINE.y * b.sy, w = LINE.w * b.sx, h = LINE.h * b.sy;
+    // Keep the overlay inside the visible <img> box (it may be cropped).
+    var minX = ir.left - hr.left, minY = ir.top - hr.top;
+    var maxX = minX + ir.width, maxY = minY + ir.height;
+    var cx = Math.max(x, minX), cy = Math.max(y, minY);
+    var cw = Math.min(x + w, maxX) - cx, ch = Math.min(y + h, maxY) - cy;
+    if (cw <= 0 || ch <= 0) { el.style.display = 'none'; return; }
+    el.style.display = '';
+    el.style.left = cx + 'px'; el.style.top = cy + 'px';
+    el.style.width = cw + 'px'; el.style.height = ch + 'px';
+    // The overlay shows the logo's own line pixels, and the logo as its mask keeps the bright tip on the line.
+    var size = (NAT * b.sx) + 'px ' + (NAT * b.sy) + 'px';
+    var at = (ox - cx) + 'px ' + (oy - cy) + 'px';
+    el.style.backgroundSize = size; el.style.backgroundPosition = at;
+    el.style.webkitMaskSize = size; el.style.maskSize = size;
+    el.style.webkitMaskPosition = at; el.style.maskPosition = at;
+    // Cut the line out of the logo picture, so only the animated copy shows.
+    var rx = cx - minX, ry = cy - minY;
+    img.classList.add('pcp-pulse-img');
+    var m = 'linear-gradient(#000 0 0), linear-gradient(#000 0 0)';
+    img.style.setProperty('-webkit-mask-image', m); img.style.setProperty('mask-image', m);
+    img.style.setProperty('-webkit-mask-size', '100% 100%, ' + cw + 'px ' + ch + 'px');
+    img.style.setProperty('mask-size', '100% 100%, ' + cw + 'px ' + ch + 'px');
+    img.style.setProperty('-webkit-mask-position', '0 0, ' + rx + 'px ' + ry + 'px');
+    img.style.setProperty('mask-position', '0 0, ' + rx + 'px ' + ry + 'px');
+    img.style.setProperty('-webkit-mask-repeat', 'no-repeat'); img.style.setProperty('mask-repeat', 'no-repeat');
+    img.style.setProperty('-webkit-mask-composite', 'xor'); img.style.setProperty('mask-composite', 'exclude');
+    var box = img.closest('.elementor-widget-container');
+    if (box) {
+      var br = box.getBoundingClientRect();
+      box.classList.add('pcp-pulse-gloss');
+      box.style.setProperty('--pcp-cut-x', (hr.left - br.left + cx) + 'px');
+      box.style.setProperty('--pcp-cut-y', (hr.top - br.top + cy) + 'px');
+      box.style.setProperty('--pcp-cut-w', cw + 'px');
+      box.style.setProperty('--pcp-cut-h', ch + 'px');
+    }
+  }
+
+  function attach(img) {
+    if (img.getAttribute('data-pcp-pulse')) { return; }
+    img.setAttribute('data-pcp-pulse', '1');
+    var host = img.parentNode;
+    if (getComputedStyle(host).position === 'static') { host.classList.add('pcp-pulse-host'); }
+    var el = document.createElement('span');
+    el.className = 'pcp-pulse';
+    el.setAttribute('aria-hidden', 'true');
+    var url = 'url("' + (img.currentSrc || img.src) + '")';
+    el.style.backgroundImage = url;
+    el.style.webkitMaskImage = url; el.style.maskImage = url;
+    var tip = document.createElement('span');
+    tip.className = 'pcp-pulse__tip';
+    el.appendChild(tip);
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+    host.appendChild(el);
+    var go = function () { place(img, el); };
+    if (img.complete) { go(); } else { img.addEventListener('load', go); }
+    if (window.ResizeObserver) { new ResizeObserver(go).observe(img); }
+    window.addEventListener('resize', go);
+    window.addEventListener('load', go);
+  }
+
+  function run() {
+    var imgs = document.querySelectorAll('img[src*="Logo-1"]');
+    for (var i = 0; i < imgs.length; i++) {
+      var img = imgs[i];
+      if (img.loading === 'lazy') { img.loading = 'eager'; }
+      attach(img);
+    }
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', run); } else { run(); }
+})();
+</script>
 	
 </body>
 </html>
