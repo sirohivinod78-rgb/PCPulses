@@ -525,7 +525,35 @@ textarea, select {
 
 
 </style>
-<style id="pcp-logo-pulse">
+	<style id="pcp-article-header-fix">
+	/* 1. Logo shine: its mask does not line up on the flat dark article banner and shows as a smudge. Off on articles only. */
+	body.single-post .elementor-location-header .elementor-widget-image .elementor-widget-container::after {
+		display: none !important;
+		content: none !important;
+	}
+	/* Keep the raised look but drop the white edge line, which shows as a halo on the plain dark background. */
+	body.single-post .elementor-location-header .elementor-element-2f8dfac3 img {
+		filter:
+			drop-shadow(1px 1px 0 rgba(0, 0, 0, 0.55))
+			drop-shadow(2px 3px 0 rgba(0, 0, 0, 0.35))
+			drop-shadow(3px 6px 8px rgba(0, 0, 0, 0.35))
+			saturate(1.12) contrast(1.06) !important;
+	}
+
+	/* 2. Alignment on desktop: the article is 1200px wide and the header 1140px, so the logo sat about 50px
+	      inside the article's left edge. Widen the header row to the article's width on articles.
+	      22px = logo column padding (10px) + clear space inside the logo picture (12px); 5px = button column padding. */
+	@media (min-width: 1025px) {
+		body.single-post .elementor-location-header .elementor-element-187301f0 > .elementor-container {
+			--pcp-aw: min(1200px, calc(100% - 48px));
+			max-width: none !important;
+			width: calc(var(--pcp-aw) + 27px) !important;
+			margin-left: calc((100% - var(--pcp-aw)) / 2 - 22px) !important;
+			margin-right: auto !important;
+		}
+	}
+	</style>
+	<style id="pcp-logo-pulse">
 .pcp-pulse-host { position: relative; }
 .pcp-pulse {
   position: absolute;
@@ -645,7 +673,7 @@ html body .elementor-widget-image .elementor-widget-container.pcp-pulse-gloss.pc
 			<div class="elementor-widget-wrap elementor-element-populated">
 						<div class="elementor-element elementor-element-275ffeb4 elementor-widget elementor-widget-jkit_post_title" data-id="275ffeb4" data-element_type="widget" data-e-type="widget" data-widget_type="jkit_post_title.default">
 				<div class="elementor-widget-container">
-					<div class="jeg-elementor-kit jkit-post-title jeg_module_227__6b14509ad81c7"><h2 class="post-title style-color ">Best GPUs for Gaming in 2026: Nvidia vs. AMD Compared</h2></div>				</div>
+					<div class="jeg-elementor-kit jkit-post-title jeg_module_227__6b1456fb5731f"><h2 class="post-title style-color ">Best GPUs for Gaming in 2026: Nvidia vs. AMD Compared</h2></div>				</div>
 				</div>
 				<section class="elementor-section elementor-inner-section elementor-element elementor-element-7f2030be elementor-section-content-middle elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="7f2030be" data-element_type="section" data-e-type="section">
 						<div class="elementor-container elementor-column-gap-default">
@@ -661,7 +689,7 @@ html body .elementor-widget-image .elementor-widget-container.pcp-pulse-gloss.pc
 				</div>
 				<div class="elementor-element elementor-element-6fe4729e elementor-widget__width-auto elementor-widget elementor-widget-jkit_post_author" data-id="6fe4729e" data-element_type="widget" data-e-type="widget" data-widget_type="jkit_post_author.default">
 				<div class="elementor-widget-container">
-					<div class="jeg-elementor-kit jkit-post-author jeg_module_227_1_6b14509adb39a"><p class="post-author "> </p></div>				</div>
+					<div class="jeg-elementor-kit jkit-post-author jeg_module_227_1_6b1456fb5a9f3"><p class="post-author "> </p></div>				</div>
 				</div>
 				<div class="elementor-element elementor-element-69bea9f0 elementor-widget__width-initial elementor-view-default elementor-widget elementor-widget-icon" data-id="69bea9f0" data-element_type="widget" data-e-type="widget" data-widget_type="icon.default">
 				<div class="elementor-widget-container">
@@ -673,7 +701,7 @@ html body .elementor-widget-image .elementor-widget-container.pcp-pulse-gloss.pc
 				</div>
 				<div class="elementor-element elementor-element-2e7c11ca elementor-widget__width-auto elementor-widget elementor-widget-jkit_post_date" data-id="2e7c11ca" data-element_type="widget" data-e-type="widget" data-widget_type="jkit_post_date.default">
 				<div class="elementor-widget-container">
-					<div class="jeg-elementor-kit jkit-post-date jeg_module_227_2_6b14509adcf96"><p class="post-date ">February 27, 2026</p></div>				</div>
+					<div class="jeg-elementor-kit jkit-post-date jeg_module_227_2_6b1456fb5ce88"><p class="post-date ">February 27, 2026</p></div>				</div>
 				</div>
 				<div class="elementor-element elementor-element-112ab890 elementor-widget__width-initial elementor-view-default elementor-widget elementor-widget-icon" data-id="112ab890" data-element_type="widget" data-e-type="widget" data-widget_type="icon.default">
 				<div class="elementor-widget-container">
@@ -685,7 +713,7 @@ html body .elementor-widget-image .elementor-widget-container.pcp-pulse-gloss.pc
 				</div>
 				<div class="elementor-element elementor-element-738c52e2 elementor-widget__width-auto elementor-widget elementor-widget-jkit_post_terms" data-id="738c52e2" data-element_type="widget" data-e-type="widget" data-widget_type="jkit_post_terms.default">
 				<div class="elementor-widget-container">
-					<div class="jeg-elementor-kit jkit-post-terms jeg_module_227_3_6b14509adef32"><span class="post-terms"><span class="term-list ">News</span></span></div>				</div>
+					<div class="jeg-elementor-kit jkit-post-terms jeg_module_227_3_6b1456fb5e8e2"><span class="post-terms"><span class="term-list ">News</span></span></div>				</div>
 				</div>
 					</div>
 		</div>
@@ -699,7 +727,7 @@ html body .elementor-widget-image .elementor-widget-container.pcp-pulse-gloss.pc
 					<div class="e-con-inner">
 				<div class="elementor-element elementor-element-202a96d elementor-widget elementor-widget-jkit_post_content" data-id="202a96d" data-element_type="widget" data-e-type="widget" data-widget_type="jkit_post_content.default">
 				<div class="elementor-widget-container">
-					<div class="jeg-elementor-kit jkit-post-content jeg_module_227_4_6b14509ae428b"><div class="jkit-post-content__inner entry-content content-inner wp-block-post-content">		<div data-elementor-type="wp-post" data-elementor-id="227" class="elementor elementor-227" data-elementor-post-type="post">
+					<div class="jeg-elementor-kit jkit-post-content jeg_module_227_4_6b1456fb63482"><div class="jkit-post-content__inner entry-content content-inner wp-block-post-content">		<div data-elementor-type="wp-post" data-elementor-id="227" class="elementor elementor-227" data-elementor-post-type="post">
 				<div class="elementor-element elementor-element-da8a9b0 e-flex e-con-boxed e-con e-parent" data-id="da8a9b0" data-element_type="container" data-e-type="container">
 					<div class="e-con-inner">
 				<div class="elementor-element elementor-element-414949a elementor-widget elementor-widget-text-editor" data-id="414949a" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
@@ -846,7 +874,7 @@ html body .elementor-widget-image .elementor-widget-container.pcp-pulse-gloss.pc
 				<div class="elementor-widget-container">
 					<div class="ekit-wid-con">		<div class="ekit-mail-chimp">
 		<form method="post" class="ekit-mailChimpForm" data-listed="" data-success-message="Successfully listed this email" data-success-opt-in-message="" data-nonce="1469e3151c">
-			<input type="hidden" name="form_config" value="eyJleHBpcmVzIjoxNzk2NjY2MjY3LCJsaXN0IjoiIiwib3B0X2luIjoibm8iLCJmaWVsZHMiOlsiZW1haWwiXX0=.0672660042b7ebb858711fe09f2d76499cd0b5216c238f196231acc20f05be12">
+			<input type="hidden" name="form_config" value="eyJleHBpcmVzIjoxNzk2NjY3ODk5LCJsaXN0IjoiIiwib3B0X2luIjoibm8iLCJmaWVsZHMiOlsiZW1haWwiXX0=.243e741723f10761bbecb450940d8efa1f5baed474fbbabf43e5d7b14e3b57fe">
 
 				<div class="elementskit_form_wraper elementskit_inline_form">
 				        <div class="elementskit_input_wraper elementskit_input_container key-0">
