@@ -560,6 +560,31 @@ html body .elementor-widget-image .elementor-widget-container.pcp-pulse-gloss.pc
   img.pcp-pulse-img { -webkit-mask: none !important; mask: none !important; }
 }
 </style>
+		<style id="pcp-mobile-logo">
+	/* Menu panel logo: same picture box as the header logo (175 x 48, cropped to the artwork).
+	   The artwork starts 12.6px inside the box, so the negative margin lines it up with the menu links. */
+	.elementskit-nav-identity-panel .elementskit-nav-logo {
+		display: inline-block;
+		line-height: 0;
+	}
+	.elementskit-nav-identity-panel .elementskit-nav-logo > img.pcp-menu-logo {
+		display: block;
+		width: 175px !important;
+		max-width: 175px !important;
+		height: 48px !important;
+		max-height: none !important;
+		object-fit: cover;
+		object-position: center;
+		margin-left: -12.6px;
+		filter:
+			drop-shadow(1px 1px 0 rgba(0, 0, 0, 0.35))
+			drop-shadow(2px 3px 4px rgba(0, 0, 0, 0.18))
+			saturate(1.12) contrast(1.06);
+	}
+	.elementskit-nav-identity-panel {
+		align-items: center;
+	}
+	</style>
 	</head>
 <body class="archive tag tag-computer-hardware-evolution tag-11 wp-embed-responsive wp-theme-hello-elementor jkit-color-scheme hello-elementor-default elementor-default elementor-kit-8">
 
@@ -763,7 +788,7 @@ html body .elementor-widget-image .elementor-widget-container.pcp-pulse-gloss.pc
 				<div class="elementor-widget-container">
 					<div class="ekit-wid-con">		<div class="ekit-mail-chimp">
 		<form method="post" class="ekit-mailChimpForm" data-listed="" data-success-message="Successfully listed this email" data-success-opt-in-message="" data-nonce="60c489cd70">
-			<input type="hidden" name="form_config" value="eyJleHBpcmVzIjoxNzk2NzEwNjY3LCJsaXN0IjoiIiwib3B0X2luIjoibm8iLCJmaWVsZHMiOlsiZW1haWwiXX0=.d96a63acd9b927883bd54a261e6ec4244176a921e686728735f91372f2318602">
+			<input type="hidden" name="form_config" value="eyJleHBpcmVzIjoxNzk2NzEyMTc5LCJsaXN0IjoiIiwib3B0X2luIjoibm8iLCJmaWVsZHMiOlsiZW1haWwiXX0=.9c9e26b785fdbe517fe7444db9f768994871c2a753e09c9ffd7907290cb2d887">
 
 				<div class="elementskit_form_wraper elementskit_inline_form">
 				        <div class="elementskit_input_wraper elementskit_input_container key-0">
@@ -907,7 +932,21 @@ var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/www.pcpulses.com\/wp-admi
 var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const r=JSON.parse(t.text),s=(window._wpemojiSettings=r,"wpEmojiSettingsSupports"),o=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,r){let a;const s=(a="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),o=(s.textBaseline="top",s.font="600 32px Arial",{});return e.forEach(e=>{o[e]=t(s,e,n,r)}),o}function a(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}r.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(s));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(o),u.toString(),c.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{i(n=e.data),a.terminate(),t(n)})}catch(e){}i(n=f(o,u,c,p))}t(n)}).then(e=>{for(const n in e)r.supports[n]=e[n],r.supports.everything=r.supports.everything&&r.supports[n],"flag"!==n&&(r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&r.supports[n]);var t;r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&!r.supports.flag,r.supports.everything||((t=r.source||{}).concatemoji?a(t.concatemoji):t.wpemoji&&t.twemoji&&(a(t.twemoji),a(t.wpemoji)))});
 //# sourceURL=https://www.pcpulses.com/wp-includes/js/wp-emoji-loader.min.js
 </script>
-	<script>
+	<script id="pcp-mobile-logo-js">
+	(function () {
+		var imgs = document.querySelectorAll('.elementskit-nav-identity-panel .elementskit-nav-logo > img');
+		for (var i = 0; i < imgs.length; i++) {
+			var img = imgs[i];
+			img.removeAttribute('srcset');
+			img.removeAttribute('sizes');
+			img.src = "https:\/\/www.pcpulses.com\/wp-content\/uploads\/2025\/02\/Logo-1.png";
+			img.width = 500; img.height = 500;
+			img.loading = 'eager';
+			img.classList.add('pcp-menu-logo');
+		}
+	})();
+	</script>
+		<script>
 	(function () {
 		var target = "https:\/\/www.pcpulses.com\/pc-builder-india\/";
 		function fix(root) {
