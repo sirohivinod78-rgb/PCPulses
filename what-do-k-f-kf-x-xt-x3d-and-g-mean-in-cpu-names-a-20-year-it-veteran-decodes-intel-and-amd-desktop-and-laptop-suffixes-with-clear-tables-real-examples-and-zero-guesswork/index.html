@@ -552,6 +552,35 @@ textarea, select {
 			margin-right: auto !important;
 		}
 	}
+
+	/* 3. The logo picture sat centred in a wider box, about 13px right of the article's left edge. Pin it left. */
+	body.single-post .elementor-location-header .elementor-element-2f8dfac3 .elementor-widget-container,
+	body.single-post .elementor-location-header .elementor-element-2f8dfac3 a {
+		text-align: left !important;
+		justify-content: flex-start !important;
+	}
+	body.single-post .elementor-location-header .elementor-element-2f8dfac3 img {
+		margin-left: 0 !important;
+		margin-right: auto !important;
+	}
+
+	/* 4. Phone and tablet: line the logo up with the article text (18-24px from the edge) and make it a little bigger. */
+	@media (max-width: 1024px) {
+		body.single-post .elementor-location-header .elementor-element-17dac1c6 .elementor-element-2f8dfac3 {
+			left: 13px !important;
+		}
+	}
+	@media (max-width: 767px) {
+		body.single-post .elementor-location-header .elementor-element-17dac1c6 .elementor-element-2f8dfac3 {
+			left: 8px !important;
+		}
+		body.single-post.pcp-article-redesign .elementor-location-header .elementor-element-2f8dfac3 img[src$="/Logo-1.png"],
+		body.single-post .elementor-location-header .elementor-element-2f8dfac3 img {
+			width: 150px !important;
+			max-width: 150px !important;
+			height: 41px !important;
+		}
+	}
 	</style>
 	<style id="pcp-logo-pulse">
 .pcp-pulse-host { position: relative; }
@@ -673,7 +702,7 @@ html body .elementor-widget-image .elementor-widget-container.pcp-pulse-gloss.pc
 			<div class="elementor-widget-wrap elementor-element-populated">
 						<div class="elementor-element elementor-element-275ffeb4 elementor-widget elementor-widget-jkit_post_title" data-id="275ffeb4" data-element_type="widget" data-e-type="widget" data-widget_type="jkit_post_title.default">
 				<div class="elementor-widget-container">
-					<div class="jeg-elementor-kit jkit-post-title jeg_module_329__6b1456f776536"><h2 class="post-title style-color ">What do K, F, KF, X, XT, X3D, and G mean in CPU names? A 20-year IT veteran decodes Intel and AMD desktop and laptop suffixes &mdash; with clear tables, real examples, and zero guesswork.</h2></div>				</div>
+					<div class="jeg-elementor-kit jkit-post-title jeg_module_329__6b14fdf84a526"><h2 class="post-title style-color ">What do K, F, KF, X, XT, X3D, and G mean in CPU names? A 20-year IT veteran decodes Intel and AMD desktop and laptop suffixes &mdash; with clear tables, real examples, and zero guesswork.</h2></div>				</div>
 				</div>
 				<section class="elementor-section elementor-inner-section elementor-element elementor-element-7f2030be elementor-section-content-middle elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="7f2030be" data-element_type="section" data-e-type="section">
 						<div class="elementor-container elementor-column-gap-default">
@@ -689,7 +718,7 @@ html body .elementor-widget-image .elementor-widget-container.pcp-pulse-gloss.pc
 				</div>
 				<div class="elementor-element elementor-element-6fe4729e elementor-widget__width-auto elementor-widget elementor-widget-jkit_post_author" data-id="6fe4729e" data-element_type="widget" data-e-type="widget" data-widget_type="jkit_post_author.default">
 				<div class="elementor-widget-container">
-					<div class="jeg-elementor-kit jkit-post-author jeg_module_329_1_6b1456f778bd9"><p class="post-author "> </p></div>				</div>
+					<div class="jeg-elementor-kit jkit-post-author jeg_module_329_1_6b14fdf84bb5b"><p class="post-author "> </p></div>				</div>
 				</div>
 				<div class="elementor-element elementor-element-69bea9f0 elementor-widget__width-initial elementor-view-default elementor-widget elementor-widget-icon" data-id="69bea9f0" data-element_type="widget" data-e-type="widget" data-widget_type="icon.default">
 				<div class="elementor-widget-container">
@@ -701,7 +730,7 @@ html body .elementor-widget-image .elementor-widget-container.pcp-pulse-gloss.pc
 				</div>
 				<div class="elementor-element elementor-element-2e7c11ca elementor-widget__width-auto elementor-widget elementor-widget-jkit_post_date" data-id="2e7c11ca" data-element_type="widget" data-e-type="widget" data-widget_type="jkit_post_date.default">
 				<div class="elementor-widget-container">
-					<div class="jeg-elementor-kit jkit-post-date jeg_module_329_2_6b1456f77a247"><p class="post-date ">November 27, 2026</p></div>				</div>
+					<div class="jeg-elementor-kit jkit-post-date jeg_module_329_2_6b14fdf84d083"><p class="post-date ">November 27, 2026</p></div>				</div>
 				</div>
 				<div class="elementor-element elementor-element-112ab890 elementor-widget__width-initial elementor-view-default elementor-widget elementor-widget-icon" data-id="112ab890" data-element_type="widget" data-e-type="widget" data-widget_type="icon.default">
 				<div class="elementor-widget-container">
@@ -713,7 +742,7 @@ html body .elementor-widget-image .elementor-widget-container.pcp-pulse-gloss.pc
 				</div>
 				<div class="elementor-element elementor-element-738c52e2 elementor-widget__width-auto elementor-widget elementor-widget-jkit_post_terms" data-id="738c52e2" data-element_type="widget" data-e-type="widget" data-widget_type="jkit_post_terms.default">
 				<div class="elementor-widget-container">
-					<div class="jeg-elementor-kit jkit-post-terms jeg_module_329_3_6b1456f77b95e"><span class="post-terms"><span class="term-list ">Guides</span></span></div>				</div>
+					<div class="jeg-elementor-kit jkit-post-terms jeg_module_329_3_6b14fdf84de3d"><span class="post-terms"><span class="term-list ">Guides</span></span></div>				</div>
 				</div>
 					</div>
 		</div>
@@ -727,7 +756,7 @@ html body .elementor-widget-image .elementor-widget-container.pcp-pulse-gloss.pc
 					<div class="e-con-inner">
 				<div class="elementor-element elementor-element-202a96d elementor-widget elementor-widget-jkit_post_content" data-id="202a96d" data-element_type="widget" data-e-type="widget" data-widget_type="jkit_post_content.default">
 				<div class="elementor-widget-container">
-					<div class="jeg-elementor-kit jkit-post-content jeg_module_329_4_6b1456f77e79a"><div class="jkit-post-content__inner entry-content content-inner wp-block-post-content">		<div data-elementor-type="wp-post" data-elementor-id="329" class="elementor elementor-329" data-elementor-post-type="post">
+					<div class="jeg-elementor-kit jkit-post-content jeg_module_329_4_6b14fdf850338"><div class="jkit-post-content__inner entry-content content-inner wp-block-post-content">		<div data-elementor-type="wp-post" data-elementor-id="329" class="elementor elementor-329" data-elementor-post-type="post">
 				<div class="elementor-element elementor-element-83b0cf8 e-flex e-con-boxed e-con e-parent" data-id="83b0cf8" data-element_type="container" data-e-type="container">
 					<div class="e-con-inner">
 				<div class="elementor-element elementor-element-60156b3d elementor-widget elementor-widget-text-editor" data-id="60156b3d" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
@@ -1298,8 +1327,8 @@ html body .elementor-widget-image .elementor-widget-container.pcp-pulse-gloss.pc
 				<div class="elementor-element elementor-element-7435836 elementor-widget elementor-widget-elementskit-mail-chimp" data-id="7435836" data-element_type="widget" data-e-type="widget" data-widget_type="elementskit-mail-chimp.default">
 				<div class="elementor-widget-container">
 					<div class="ekit-wid-con">		<div class="ekit-mail-chimp">
-		<form method="post" class="ekit-mailChimpForm" data-listed="" data-success-message="Successfully listed this email" data-success-opt-in-message="" data-nonce="1469e3151c">
-			<input type="hidden" name="form_config" value="eyJleHBpcmVzIjoxNzk2NjY3ODk1LCJsaXN0IjoiIiwib3B0X2luIjoibm8iLCJmaWVsZHMiOlsiZW1haWwiXX0=.aad813717d81241aac78ec4c02c78e1235ca57f23d8bb6689aa06c02bc42e283">
+		<form method="post" class="ekit-mailChimpForm" data-listed="" data-success-message="Successfully listed this email" data-success-opt-in-message="" data-nonce="60c489cd70">
+			<input type="hidden" name="form_config" value="eyJleHBpcmVzIjoxNzk2NzEwNjQ4LCJsaXN0IjoiIiwib3B0X2luIjoibm8iLCJmaWVsZHMiOlsiZW1haWwiXX0=.66be0b0555449aca18e0b6c01f8d6beea28df81a38ed4b925085150f44ad1b07">
 
 				<div class="elementskit_form_wraper elementskit_inline_form">
 				        <div class="elementskit_input_wraper elementskit_input_container key-0">
@@ -1388,12 +1417,12 @@ jQuery.uiBackCompat = true;
 </script>
 <script id="jquery-ui-core-js" src="https://www.pcpulses.com/wp-includes/js/jquery/ui/core.min.js?ver=1.14.2"></script>
 <script id="elementor-frontend-js-before">
-var elementorFrontendConfig = {"environmentMode":{"edit":false,"wpPreview":false,"isScriptDebug":false},"i18n":{"shareOnFacebook":"Share on Facebook","shareOnX":"Share on X","pinIt":"Pin it","download":"Download","downloadImage":"Download image","fullscreen":"Fullscreen","zoom":"Zoom","share":"Share","playVideo":"Play Video","previous":"Previous","next":"Next","close":"Close","a11yCarouselPrevSlideMessage":"Previous slide","a11yCarouselNextSlideMessage":"Next slide","a11yCarouselFirstSlideMessage":"This is the first slide","a11yCarouselLastSlideMessage":"This is the last slide","a11yCarouselPaginationBulletMessage":"Go to slide"},"is_rtl":false,"breakpoints":{"xs":0,"sm":480,"md":768,"lg":1025,"xl":1440,"xxl":1600},"responsive":{"breakpoints":{"mobile":{"label":"Mobile Portrait","value":767,"default_value":767,"direction":"max","is_enabled":true},"mobile_extra":{"label":"Mobile Landscape","value":880,"default_value":880,"direction":"max","is_enabled":false},"tablet":{"label":"Tablet Portrait","value":1024,"default_value":1024,"direction":"max","is_enabled":true},"tablet_extra":{"label":"Tablet Landscape","value":1200,"default_value":1200,"direction":"max","is_enabled":false},"laptop":{"label":"Laptop","value":1366,"default_value":1366,"direction":"max","is_enabled":false},"widescreen":{"label":"Widescreen","value":2400,"default_value":2400,"direction":"min","is_enabled":false}},"hasCustomBreakpoints":false},"version":"4.4.2","is_static":false,"experimentalFeatures":{"e_font_icon_svg":true,"additional_custom_breakpoints":true,"container":true,"theme_builder_v2":true,"hello-theme-header-footer":true,"e_mcp_revision_snapshots":true,"nested-elements":true,"e_atomic_elements":true,"e_opt_in_v4":true,"import-export-customization":true,"e_pro_atomic_form":true,"e_pro_collection_loop":true},"urls":{"assets":"https:\/\/www.pcpulses.com\/wp-content\/plugins\/elementor\/assets\/","ajaxurl":"https:\/\/www.pcpulses.com\/wp-admin\/admin-ajax.php","uploadUrl":"https:\/\/www.pcpulses.com\/wp-content\/uploads"},"nonces":{"floatingButtonsClickTracking":"ca9998417c","atomicFormsSendForm":"991932fa97"},"swiperClass":"swiper","settings":{"page":[],"editorPreferences":[]},"kit":{"active_breakpoints":["viewport_mobile","viewport_tablet"],"global_image_lightbox":"yes","lightbox_enable_counter":"yes","lightbox_enable_fullscreen":"yes","lightbox_enable_zoom":"yes","lightbox_enable_share":"yes","lightbox_title_src":"title","lightbox_description_src":"description","hello_header_logo_type":"title","hello_header_menu_layout":"horizontal","hello_footer_logo_type":"logo"},"post":{"id":329,"title":"What%20do%20K%2C%20F%2C%20KF%2C%20X%2C%20XT%2C%20X3D%2C%20and%20G%20mean%20in%20CPU%20names%3F%20A%2020-year%20IT%20veteran%20decodes%20Intel%20and%20AMD%20desktop%20and%20laptop%20suffixes%20%E2%80%94%20with%20clear%20tables%2C%20real%20examples%2C%20and%20zero%20guesswork.%20%E2%80%93%20PCPulses","excerpt":"","featuredImage":"https:\/\/www.pcpulses.com\/wp-content\/uploads\/2026\/11\/8619c179-3fee-4ee2-8a21-5dee56d1043f-1024x576.png"}};
+var elementorFrontendConfig = {"environmentMode":{"edit":false,"wpPreview":false,"isScriptDebug":false},"i18n":{"shareOnFacebook":"Share on Facebook","shareOnX":"Share on X","pinIt":"Pin it","download":"Download","downloadImage":"Download image","fullscreen":"Fullscreen","zoom":"Zoom","share":"Share","playVideo":"Play Video","previous":"Previous","next":"Next","close":"Close","a11yCarouselPrevSlideMessage":"Previous slide","a11yCarouselNextSlideMessage":"Next slide","a11yCarouselFirstSlideMessage":"This is the first slide","a11yCarouselLastSlideMessage":"This is the last slide","a11yCarouselPaginationBulletMessage":"Go to slide"},"is_rtl":false,"breakpoints":{"xs":0,"sm":480,"md":768,"lg":1025,"xl":1440,"xxl":1600},"responsive":{"breakpoints":{"mobile":{"label":"Mobile Portrait","value":767,"default_value":767,"direction":"max","is_enabled":true},"mobile_extra":{"label":"Mobile Landscape","value":880,"default_value":880,"direction":"max","is_enabled":false},"tablet":{"label":"Tablet Portrait","value":1024,"default_value":1024,"direction":"max","is_enabled":true},"tablet_extra":{"label":"Tablet Landscape","value":1200,"default_value":1200,"direction":"max","is_enabled":false},"laptop":{"label":"Laptop","value":1366,"default_value":1366,"direction":"max","is_enabled":false},"widescreen":{"label":"Widescreen","value":2400,"default_value":2400,"direction":"min","is_enabled":false}},"hasCustomBreakpoints":false},"version":"4.4.2","is_static":false,"experimentalFeatures":{"e_font_icon_svg":true,"additional_custom_breakpoints":true,"container":true,"theme_builder_v2":true,"hello-theme-header-footer":true,"e_mcp_revision_snapshots":true,"nested-elements":true,"e_atomic_elements":true,"e_opt_in_v4":true,"import-export-customization":true,"e_pro_atomic_form":true,"e_pro_collection_loop":true},"urls":{"assets":"https:\/\/www.pcpulses.com\/wp-content\/plugins\/elementor\/assets\/","ajaxurl":"https:\/\/www.pcpulses.com\/wp-admin\/admin-ajax.php","uploadUrl":"https:\/\/www.pcpulses.com\/wp-content\/uploads"},"nonces":{"floatingButtonsClickTracking":"035683b4c0","atomicFormsSendForm":"a329c239ba"},"swiperClass":"swiper","settings":{"page":[],"editorPreferences":[]},"kit":{"active_breakpoints":["viewport_mobile","viewport_tablet"],"global_image_lightbox":"yes","lightbox_enable_counter":"yes","lightbox_enable_fullscreen":"yes","lightbox_enable_zoom":"yes","lightbox_enable_share":"yes","lightbox_title_src":"title","lightbox_description_src":"description","hello_header_logo_type":"title","hello_header_menu_layout":"horizontal","hello_footer_logo_type":"logo"},"post":{"id":329,"title":"What%20do%20K%2C%20F%2C%20KF%2C%20X%2C%20XT%2C%20X3D%2C%20and%20G%20mean%20in%20CPU%20names%3F%20A%2020-year%20IT%20veteran%20decodes%20Intel%20and%20AMD%20desktop%20and%20laptop%20suffixes%20%E2%80%94%20with%20clear%20tables%2C%20real%20examples%2C%20and%20zero%20guesswork.%20%E2%80%93%20PCPulses","excerpt":"","featuredImage":"https:\/\/www.pcpulses.com\/wp-content\/uploads\/2026\/11\/8619c179-3fee-4ee2-8a21-5dee56d1043f-1024x576.png"}};
 //# sourceURL=elementor-frontend-js-before
 </script>
 <script id="elementor-frontend-js" src="https://www.pcpulses.com/wp-content/plugins/elementor/assets/js/frontend.min.js?ver=4.4.2"></script>
 <script id="elementor-frontend-js-after">
-var jkit_ajax_url = "https://www.pcpulses.com/?jkit-ajax-request=jkit_elements", jkit_nonce = "d65ee2e856";
+var jkit_ajax_url = "https://www.pcpulses.com/?jkit-ajax-request=jkit_elements", jkit_nonce = "0339d4352b";
 //# sourceURL=elementor-frontend-js-after
 </script>
 <script id="react-js" src="https://www.pcpulses.com/wp-includes/js/dist/vendor/react.min.js?ver=18.3.1.1"></script>
@@ -1423,14 +1452,14 @@ var elementorAgentsWebmcpConfig = {"runUrl":"https://www.pcpulses.com/wp-json/el
 <script id="e-agents-webmcp-tools-js" src="https://www.pcpulses.com/wp-content/plugins/elementor/assets/js/agents-webmcp-tools.min.js?ver=4.4.2"></script>
 <script id="ekit-menu-js" src="https://www.pcpulses.com/wp-content/plugins/elementskit-lite/widgets/init/assets/js/nav-menu.js?ver=4.3.0"></script>
 <script id="ekit-core-js-extra">
-var ekit_config = {"ajaxurl":"https://www.pcpulses.com/wp-admin/admin-ajax.php","nonce":"2444a11702","i18n":{"video_frame":"Video player","close":"Close","slider_prev":"Previous slide","slider_next":"Next slide","slider_first":"This is the first slide","slider_last":"This is the last slide","slider_bullet":"Go to slide {{index}}"}};
+var ekit_config = {"ajaxurl":"https://www.pcpulses.com/wp-admin/admin-ajax.php","nonce":"7138ab89a2","i18n":{"video_frame":"Video player","close":"Close","slider_prev":"Previous slide","slider_next":"Next slide","slider_first":"This is the first slide","slider_last":"This is the last slide","slider_bullet":"Go to slide {{index}}"}};
 //# sourceURL=ekit-core-js-extra
 </script>
 <script id="ekit-core-js" src="https://www.pcpulses.com/wp-content/plugins/elementskit-lite/widgets/init/assets/js/widgets/core.js?ver=4.3.0"></script>
 <script id="ekit-nav-menu-js" src="https://www.pcpulses.com/wp-content/plugins/elementskit-lite/widgets/init/assets/js/widgets/nav-menu.js?ver=4.3.0"></script>
 <script id="ekit-mailchimp-js" src="https://www.pcpulses.com/wp-content/plugins/elementskit-lite/widgets/init/assets/js/mail-chimp.js?ver=4.3.0"></script>
 <script id="elementor-pro-frontend-js-before">
-var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/www.pcpulses.com\/wp-admin\/admin-ajax.php","nonce":"41edf0fdc7","urls":{"assets":"https:\/\/www.pcpulses.com\/wp-content\/plugins\/pro-elements\/assets\/","rest":"https:\/\/www.pcpulses.com\/wp-json\/"},"settings":{"lazy_load_background_images":false},"popup":{"hasPopUps":false},"shareButtonsNetworks":{"facebook":{"title":"Facebook","has_counter":true},"twitter":{"title":"Twitter"},"linkedin":{"title":"LinkedIn","has_counter":true},"pinterest":{"title":"Pinterest","has_counter":true},"reddit":{"title":"Reddit","has_counter":true},"vk":{"title":"VK","has_counter":true},"odnoklassniki":{"title":"OK","has_counter":true},"tumblr":{"title":"Tumblr"},"digg":{"title":"Digg"},"skype":{"title":"Skype"},"stumbleupon":{"title":"StumbleUpon","has_counter":true},"mix":{"title":"Mix"},"telegram":{"title":"Telegram"},"pocket":{"title":"Pocket","has_counter":true},"xing":{"title":"XING","has_counter":true},"whatsapp":{"title":"WhatsApp"},"email":{"title":"Email"},"print":{"title":"Print"},"x-twitter":{"title":"X"},"threads":{"title":"Threads"}},"facebook_sdk":{"lang":"en_US","app_id":""},"lottie":{"defaultAnimationUrl":"https:\/\/www.pcpulses.com\/wp-content\/plugins\/pro-elements\/modules\/lottie\/assets\/animations\/default.json"}};
+var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/www.pcpulses.com\/wp-admin\/admin-ajax.php","nonce":"6b90f68166","urls":{"assets":"https:\/\/www.pcpulses.com\/wp-content\/plugins\/pro-elements\/assets\/","rest":"https:\/\/www.pcpulses.com\/wp-json\/"},"settings":{"lazy_load_background_images":false},"popup":{"hasPopUps":false},"shareButtonsNetworks":{"facebook":{"title":"Facebook","has_counter":true},"twitter":{"title":"Twitter"},"linkedin":{"title":"LinkedIn","has_counter":true},"pinterest":{"title":"Pinterest","has_counter":true},"reddit":{"title":"Reddit","has_counter":true},"vk":{"title":"VK","has_counter":true},"odnoklassniki":{"title":"OK","has_counter":true},"tumblr":{"title":"Tumblr"},"digg":{"title":"Digg"},"skype":{"title":"Skype"},"stumbleupon":{"title":"StumbleUpon","has_counter":true},"mix":{"title":"Mix"},"telegram":{"title":"Telegram"},"pocket":{"title":"Pocket","has_counter":true},"xing":{"title":"XING","has_counter":true},"whatsapp":{"title":"WhatsApp"},"email":{"title":"Email"},"print":{"title":"Print"},"x-twitter":{"title":"X"},"threads":{"title":"Threads"}},"facebook_sdk":{"lang":"en_US","app_id":""},"lottie":{"defaultAnimationUrl":"https:\/\/www.pcpulses.com\/wp-content\/plugins\/pro-elements\/modules\/lottie\/assets\/animations\/default.json"}};
 //# sourceURL=elementor-pro-frontend-js-before
 </script>
 <script id="elementor-pro-frontend-js" src="https://www.pcpulses.com/wp-content/plugins/pro-elements/assets/js/frontend.min.js?ver=4.4.2"></script>
@@ -1466,7 +1495,8 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 	<script id="pcp-logo-pulse-js">
 (function () {
   // Where the pulse line sits inside Logo-1.png (500 x 500 px).
-  var NAT = 500, LINE = { x: 41, y: 206, w: 99, h: 46 };
+  // Pulse line box inside Logo-1.png. It ends at x 137 so it never cuts into the monitor frame, which starts at x 140.
+  var NAT = 500, LINE = { x: 41, y: 206, w: 96, h: 46 };
 
   function contentBox(img) {
     // The rendered picture inside the <img> box, allowing for object-fit and object-position.
