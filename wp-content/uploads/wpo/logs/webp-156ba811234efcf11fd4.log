@@ -1,0 +1,10 @@
+[2026-12-06 16:18:12 : INFO] - Failed to convert to WebP: Converter: vips, plugins/wp-optimize/images/logo/wpo_logo_small.png => uploads/wpo/images/wpo_logo_small.png.webp 
+[2026-12-06 16:18:12 : INFO] - Failed to convert to WebP: Converter: wpc, plugins/wp-optimize/images/logo/wpo_logo_small.png => uploads/wpo/images/wpo_logo_small.png.webp 
+[2026-12-06 16:18:12 : INFO] - Failed to convert to WebP: Converter: ewww, plugins/wp-optimize/images/logo/wpo_logo_small.png => uploads/wpo/images/wpo_logo_small.png.webp 
+[2026-12-06 16:18:13 : INFO] - Failed to convert to WebP: Converter: gmagick, plugins/wp-optimize/images/logo/wpo_logo_small.png => uploads/wpo/images/wpo_logo_small.png.webp 
+[2026-12-06 16:18:14 : INFO] - The queue for tasks of type "webp-convert-compressed-images-task" is empty. Aborting! 
+[2026-12-06 16:18:14 : INFO] - Failed to convert to WebP: Converter: vips, plugins/wp-optimize/images/logo/wpo_logo_small.png => uploads/wpo/images/wpo_logo_small.png.webp 
+[2026-12-06 16:18:14 : INFO] - Failed to convert to WebP: Converter: wpc, plugins/wp-optimize/images/logo/wpo_logo_small.png => uploads/wpo/images/wpo_logo_small.png.webp 
+[2026-12-06 16:18:14 : INFO] - Failed to convert to WebP: Converter: ewww, plugins/wp-optimize/images/logo/wpo_logo_small.png => uploads/wpo/images/wpo_logo_small.png.webp 
+[2026-12-06 16:18:14 : INFO] - Failed to convert to WebP: Converter: gmagick, plugins/wp-optimize/images/logo/wpo_logo_small.png => uploads/wpo/images/wpo_logo_small.png.webp 
+[2026-12-06 16:18:14 : INFO] - Pruning the WebP log file 
