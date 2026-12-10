@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	>
+
+<channel>
+	<title>Zen 6 firmware leak &#8211; PCPulses</title>
+	<atom:link href="https://www.pcpulses.com/tag/zen-6-firmware-leak/feed/" rel="self" type="application/rss+xml" />
+	<link>https://www.pcpulses.com/</link>
+	<description>Tech Made Simple</description>
+	<lastBuildDate>Wed, 09 Dec 2026 13:23:57 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=7.2</generator>
+
+<image>
+	<url>https://www.pcpulses.com/wp-content/uploads/2026/12/cropped-pcpulses-icon-512x512-1-1-32x32.png</url>
+	<title>Zen 6 firmware leak &#8211; PCPulses</title>
+	<link>https://www.pcpulses.com/</link>
+	<width>32</width>
+	<height>32</height>
+</image> 
+	<item>
+		<title>AMD Zen 6 &#8216;Olympic Ridge&#8217; Leak Reveals Chiplet-Level Overclocking — A New Era of Precision Tuning</title>
+		<link>https://www.pcpulses.com/amd-zen-6-olympic-ridge-leak-reveals-chiplet-level-overclocking-a-new-era-of-precision-tuning/</link>
+					<comments>https://www.pcpulses.com/amd-zen-6-olympic-ridge-leak-reveals-chiplet-level-overclocking-a-new-era-of-precision-tuning/#respond</comments>
+		
+		<dc:creator><![CDATA[sirohivinod78]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 13:06:33 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<category><![CDATA[1usmus]]></category>
+		<category><![CDATA[AM5 CPU]]></category>
+		<category><![CDATA[AMD next-gen CPU]]></category>
+		<category><![CDATA[AMD Ryzen overclocking]]></category>
+		<category><![CDATA[AMD Zen 6]]></category>
+		<category><![CDATA[CCD0 CCD1 tuning]]></category>
+		<category><![CDATA[chiplet overclocking]]></category>
+		<category><![CDATA[CPU precision tuning]]></category>
+		<category><![CDATA[Curve Shaper]]></category>
+		<category><![CDATA[FCLK overclocking]]></category>
+		<category><![CDATA[HYDRA Ryzen tuning]]></category>
+		<category><![CDATA[independent chiplet tuning]]></category>
+		<category><![CDATA[Infinity Fabric overclocking]]></category>
+		<category><![CDATA[Medusa APU]]></category>
+		<category><![CDATA[Olympic Ridge]]></category>
+		<category><![CDATA[PBO Nitro]]></category>
+		<category><![CDATA[PBO Nitro explained]]></category>
+		<category><![CDATA[PBO tuning]]></category>
+		<category><![CDATA[per-chiplet overclocking]]></category>
+		<category><![CDATA[Ryzen 10000 series]]></category>
+		<category><![CDATA[Ryzen 9000 vs Zen 6]]></category>
+		<category><![CDATA[voltage frequency curve]]></category>
+		<category><![CDATA[Zen 6 desktop CPU]]></category>
+		<category><![CDATA[Zen 6 dual-CCD overclocking]]></category>
+		<category><![CDATA[Zen 6 firmware leak]]></category>
+		<category><![CDATA[Zen 6 leak]]></category>
+		<category><![CDATA[Zen 6 live FCLK change without reboot]]></category>
+		<category><![CDATA[Zen 6 Olympic Ridge overclocking features]]></category>
+		<category><![CDATA[Zen 6 overclocking]]></category>
+		<category><![CDATA[Zen 6 vs Zen 5 overclocking]]></category>
+		<guid isPermaLink="false">https://www.pcpulses.com/?p=688</guid>
+
+					<description><![CDATA[AMD Zen 6 'Olympic Ridge' Leak Reveals Chiplet-Level Overclocking — A New Era of Precision Tuning]]></description>
+										<content:encoded><![CDATA[
+<h2 class="wp-block-heading">Introduction</h2>
+
+
+
+<p class="wp-block-paragraph">AMD&#8217;s next-generation desktop processors may redefine how enthusiasts squeeze every drop of performance from their silicon. Fresh firmware analysis from Yuri Bubliy, the developer behind the HYDRA overclocking utility, has surfaced on Patreon, painting an intriguing picture of what overclocking could look like on Zen 6 &#8216;Olympic Ridge&#8217; CPUs. The leak points to granular, per-chiplet and per-core controls that go far beyond anything currently available on Ryzen 9000 series chips — potentially giving power users unprecedented flexibility in balancing thermals, power budgets, and raw clock speeds.</p>
+
+
+
+<h2 class="wp-block-heading">Per-Chiplet Control: Breaking Free from Global Settings</h2>
+
+
+
+<h2 class="wp-block-heading">From One Grid to Five</h2>
+
+
+
+<p class="wp-block-paragraph">Current Ryzen 9000 processors equipped with Zen 5 architecture introduced Curve Shaper, a welcome addition that allows fine-tuning of voltage curves across 15 adjustment values arranged in a 5×3 grid. The catch? That single grid governs the entire processor. Whether your workload hammers one core or spreads across all of them, the same curve applies everywhere.</p>
+
+
+
+<p class="wp-block-paragraph">Bubliy’s firmware investigation suggests Zen 6 will expand this concept fivefold. Instead of a single global control, overclockers may gain access to:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>CCD0 and CCD1 chiplet shape controls</strong> — Independent voltage curve adjustments for each compute chiplet on multi-chiplet designs.</li>
+
+
+
+<li><strong>Core-type-specific grids</strong> — Separate shaping profiles for Classic, Dense, and Low-Power (LP) core variants.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">This last point is particularly noteworthy. If AMD follows through with mixed-core-type CPUs — similar in philosophy to Intel’s Performance and Efficiency core strategy — enthusiasts could optimize each core class independently rather than forcing a one-size-fits-all approach.</p>
+
+
+
+<h2 class="wp-block-heading">Per-Core Power Management: Smarter, Not Just Faster</h2>
+
+
+
+<h3 class="wp-block-heading">Decoupling Package and Core Limits</h3>
+
+
+
+<p class="wp-block-paragraph">Today’s Ryzen chips allow manual core tuning, but power controls remain stubbornly universal. Set a package power limit, and every core abides by it equally. Zen 6 appears poised to change that.</p>
+
+
+
+<p class="wp-block-paragraph">The leak indicates that <strong>Package Power Tracking (PPT)</strong> and <strong>individual core power limits</strong> could be configured separately. In practical terms, this means you could cap the total power draw of your processor while still allowing your strongest, most thermally favored cores to stretch their legs in lightly threaded tasks. The weaker or hotter cores would throttle first, preserving peak performance where it matters most.</p>
+
+
+
+<h2 class="wp-block-heading">Clock Floors: Protecting What Matters</h2>
+
+
+
+<p class="wp-block-paragraph">One of the most promising discoveries is the introduction of <strong>per-core clock floors</strong>. AMD has already documented this capability under the name <strong>Collaborative Processor Performance Control (CPPC) Performance Priority</strong>, confirming that the feature will be available on select Zen 6 products.</p>
+
+
+
+<p class="wp-block-paragraph">Here is how it works in practice: imagine you are gaming while a video encode runs in the background. With per-core clock floors, the cores handling your game’s critical threads can be locked to a higher minimum frequency. The encoder cores, meanwhile, are assigned a lower floor. When the system hits its thermal or power ceiling, the background task slows down first — keeping your gameplay smooth and responsive.</p>
+
+
+
+<p class="wp-block-paragraph">Bubliy illustrates this perfectly: <em>the game-critical cores retain a high floor, while the encoder cores settle for a low one. Once the power budget is exhausted, the encoder is the first to give ground.</em></p>
+
+
+
+<h2 class="wp-block-heading">NPU Controls for Ryzen AI Chips</h2>
+
+
+
+<p class="wp-block-paragraph">The leak does not stop at CPU cores. Bubliy also reports that <strong class="">NPU controls</strong> are present in the firmware for Ryzen AI-equipped chips, offering five distinct power modes ranging from <strong>Low</strong> all the way up to <strong>Turbo</strong>. As AI workloads become increasingly common on desktop PCs, the ability to dial NPU power up or down independently could prove invaluable for balancing inference performance against battery life in mobile systems or thermal headroom in desktop builds.</p>
+
+
+
+<h2 class="wp-block-heading">What We Know — And What We Do Not</h2>
+
+
+
+<p class="wp-block-paragraph">AMD’s own documentation confirms that the CPPC extension will be available on certain Zen 6 products, lending credibility to at least part of Bubliy’s findings. That said, the rest of the leak remains unverified by AMD, and official announcements could still alter or refine these features before launch.</p>
+
+
+
+<p class="wp-block-paragraph">Bubliy’s track record with firmware analysis is strong — he reads the code directly rather than relying on secondhand sources. Still, as with any pre-release leak, enthusiasts should treat these details as informed speculation rather than guaranteed specifications.</p>
+
+
+
+<h2 class="wp-block-heading">The Bottom Line</h2>
+
+
+
+<p class="wp-block-paragraph">If these overclocking enhancements materialize as described, Zen 6 could deliver the most sophisticated tuning toolkit AMD has ever offered on a consumer platform. Per-chiplet voltage shaping, independent core power limits, and clock floor protections represent a significant leap from the global controls of today. For overclockers, content creators, and gamers who demand both peak performance and thermal discipline, Olympic Ridge may be worth the wait.</p>
+
+
+
+<p class="wp-block-paragraph"><em class="">Stay tuned to PC Pulses for official confirmation and hands-on analysis once AMD pulls back the curtain on Zen 6.</em></p>
+
+
+
+<p class="wp-block-paragraph"></p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://www.pcpulses.com/amd-zen-6-olympic-ridge-leak-reveals-chiplet-level-overclocking-a-new-era-of-precision-tuning/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+	</channel>
+</rss>
