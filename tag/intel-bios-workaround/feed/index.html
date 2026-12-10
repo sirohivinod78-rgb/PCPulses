@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	>
+
+<channel>
+	<title>Intel BIOS workaround &#8211; PCPulses</title>
+	<atom:link href="https://www.pcpulses.com/tag/intel-bios-workaround/feed/" rel="self" type="application/rss+xml" />
+	<link>https://www.pcpulses.com/</link>
+	<description>Tech Made Simple</description>
+	<lastBuildDate>Thu, 10 Dec 2026 06:33:49 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=7.2</generator>
+
+<image>
+	<url>https://www.pcpulses.com/wp-content/uploads/2026/12/cropped-pcpulses-icon-512x512-1-1-32x32.png</url>
+	<title>Intel BIOS workaround &#8211; PCPulses</title>
+	<link>https://www.pcpulses.com/</link>
+	<width>32</width>
+	<height>32</height>
+</image> 
+	<item>
+		<title>Intel Hyper-Threading Bug Hits 12th to 14th Gen CPUs: No Silicon Fix Planned, BIOS Workaround Possible</title>
+		<link>https://www.pcpulses.com/intel-hyper-threading-bug-hits-12th-to-14th-gen-cpus-no-silicon-fix-planned-bios-workaround-possible/</link>
+					<comments>https://www.pcpulses.com/intel-hyper-threading-bug-hits-12th-to-14th-gen-cpus-no-silicon-fix-planned-bios-workaround-possible/#respond</comments>
+		
+		<dc:creator><![CDATA[sirohivinod78]]></dc:creator>
+		<pubDate>Sat, 10 Oct 2026 09:00:00 +0000</pubDate>
+				<category><![CDATA[News]]></category>
+		<category><![CDATA[Alder Lake thread delay]]></category>
+		<category><![CDATA[CPU simultaneous multithreading]]></category>
+		<category><![CDATA[Intel 13th Gen problems]]></category>
+		<category><![CDATA[Intel BIOS workaround]]></category>
+		<category><![CDATA[Intel CPU erratum]]></category>
+		<category><![CDATA[Intel Hyper-Threading bug]]></category>
+		<category><![CDATA[Raptor Lake HT issue]]></category>
+		<guid isPermaLink="false">https://www.pcpulses.com/?p=694</guid>
+
+					<description><![CDATA[Intel Hyper-Threading Bug Hits 12th to 14th Gen CPUs: No Silicon Fix Planned, BIOS Workaround Possible]]></description>
+										<content:encoded><![CDATA[
+<h2 class="wp-block-heading">Introduction</h2>
+
+
+
+<p class="wp-block-paragraph">Intel has quietly added another entry to its growing list of unresolved processor errata. This time, the issue centers on Hyper-Threading — the simultaneous multithreading technology that lets a single physical core handle two instruction threads at once. The chipmaker has classified the bug as <strong>&#8220;No Fix&#8221;</strong> for a sweeping range of CPUs spanning 12th Gen Alder Lake through 14th Gen Raptor Lake Refresh, plus several Xeon and Core Ultra families.</p>
+
+
+
+<p class="wp-block-paragraph">The erratum describes an <strong>abnormal thread delay</strong> that can trigger unexpected behavior when Hyper-Threading is active. Intel has not disclosed which specific instructions provoke the delay, nor has it quantified how long the lag lasts. What the company has made clear, however, is that processors without Hyper-Threading are completely unaffected.</p>
+
+
+
+<h2 class="wp-block-heading">Which Chips Are Affected?</h2>
+
+
+
+<p class="wp-block-paragraph">The erratum covers an extensive catalog of silicon. Here is the full breakdown by generation and code name:</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>Processor Family</th><th>Code Name</th><th>Erratum ID</th></tr></thead><tbody><tr><td>12th Gen Core (S, H/P, U, HX)</td><td>Alder Lake</td><td>ADL095</td></tr><tr><td>13th Gen Core (S, H, P, HX, U)</td><td>Raptor Lake</td><td>RPL081</td></tr><tr><td>14th Gen Core (S, HX)</td><td>Raptor Lake Refresh</td><td>RPL081</td></tr><tr><td>Core Series 1 (U), Series 2 (U, H)</td><td>Raptor Lake Refresh</td><td>RPL081</td></tr><tr><td>Xeon E-2400, Xeon 6300</td><td>Raptor Lake</td><td>RPL081</td></tr><tr><td>Core Ultra Series 1 (H, U)</td><td>Meteor Lake</td><td>MTL085</td></tr><tr><td>Core Ultra 200U</td><td>Arrow Lake-U</td><td>ARL080</td></tr><tr><td>4th Gen Xeon Scalable</td><td>Sapphire Rapids</td><td>SPR130</td></tr><tr><td>5th Gen Xeon Scalable (XCC, MCC)</td><td>Emerald Rapids</td><td>EMR124</td></tr><tr><td>Xeon 6900/6700/6500 (P-cores)</td><td>Granite Rapids</td><td>GNR77</td></tr></tbody></table></figure>
+
+
+
+<h2 class="wp-block-heading">What &#8220;No Fix&#8221; Actually Means</h2>
+
+
+
+<p class="wp-block-paragraph">When Intel labels an erratum <strong>&#8220;No Fix,&#8221;</strong> it does not necessarily mean the flaw is technically irreparable. Instead, it signals that the company has <strong>no plans to address it through future silicon revisions or microcode updates</strong>. In other words, do not expect a patch delivered via a CPU stepping change.</p>
+
+
+
+<p class="wp-block-paragraph">That said, Intel has indicated that a <strong>BIOS-level mitigation</strong> may be possible. If motherboard and laptop vendors implement the workaround through firmware updates, the impact could be reduced without user intervention. As of now, Intel has not named a specific BIOS or microcode release that will carry this fix.</p>
+
+
+
+<h2 class="wp-block-heading">The Nuclear Option: Disabling Hyper-Threading</h2>
+
+
+
+<p class="wp-block-paragraph">Turning off Hyper-Threading in the BIOS will eliminate the erratum entirely. But this comes at a steep cost. Simultaneous multithreading can deliver substantial performance gains in heavily threaded workloads — content creation, compilation, and scientific computing all benefit. Losing those extra logical threads could noticeably slow down systems that rely on parallel processing.</p>
+
+
+
+<p class="wp-block-paragraph">Because Intel has not detailed how frequently the delay occurs or how severely it affects real-world tasks, users face an uncomfortable trade-off: accept an unquantified risk or sacrifice measurable performance.</p>
+
+
+
+<h2 class="wp-block-heading">Déjà Vu: Intel&#8217;s History with Hyper-Threading Bugs</h2>
+
+
+
+<p class="wp-block-paragraph">This is not the first time Hyper-Threading has landed in Intel&#8217;s errata documentation. A <strong class="">2017 erratum</strong> affecting Skylake and Kaby Lake processors also involved thread-handling issues under simultaneous multithreading. That case, too, was resolved through BIOS updates rather than silicon changes.</p>
+
+
+
+<p class="wp-block-paragraph">More recently, Raptor Lake earned notoriety through erratum <strong>RPL063</strong> — a voltage-request bug that caused widespread crashes and degradation in 13th and 14th Gen desktop chips. The wording of the workaround for RPL063 closely resembles the current Hyper-Threading erratum, and Intel ultimately pushed out a series of microcode updates via BIOS to contain the damage.</p>
+
+
+
+<p class="wp-block-paragraph">The key distinction here is severity. RPL063 physically degraded processors over time. The new thread-delay bug, by contrast, appears to cause transient hiccups rather than permanent hardware damage.</p>
+
+
+
+<h2 class="wp-block-heading">The Bigger Picture: Is Hyper-Threading Worth the Risk?</h2>
+
+
+
+<p class="wp-block-paragraph">Simultaneous multithreading has always been a double-edged sword. While it squeezes extra throughput from each core, it has also opened doors to security vulnerabilities — most notably side-channel attacks that exploit shared cache and execution resources. Researchers have even demonstrated that AI agents can communicate covertly through CPU cache manipulation when Hyper-Threading is active.</p>
+
+
+
+<p class="wp-block-paragraph">Despite these risks, the performance upside remains too compelling for Intel to abandon. After dropping Hyper-Threading from some newer consumer cores in favor of additional physical cores, the company plans to <strong>reintroduce it on its data center roadmap</strong> with the upcoming Coral Rapids generation.</p>
+
+
+
+<h2 class="wp-block-heading">What Should You Do?</h2>
+
+
+
+<p class="wp-block-paragraph">For most users, the practical answer right now is <strong>wait and watch</strong>. The bug&#8217;s impact appears limited, and a BIOS workaround may materialize through motherboard vendors. Unless you are running mission-critical workloads where even microsecond-level thread delays are unacceptable, there is no immediate need to disable Hyper-Threading.</p>
+
+
+
+<p class="wp-block-paragraph">Keep an eye on your motherboard manufacturer&#8217;s BIOS update page. When a mitigation arrives, install it. Until then, your CPU is functioning within Intel&#8217;s documented specifications — even if those specifications now include a known quirk.</p>
+
+
+
+<h2 class="wp-block-heading">Bottom Line</h2>
+
+
+
+<p class="wp-block-paragraph">Intel&#8217;s latest Hyper-Threading erratum is a nuisance, not a catastrophe. Unlike the voltage bug that physically damaged Raptor Lake chips, this thread-delay issue is transient and likely rare in everyday use. The vast majority of gamers, creators, and general users can safely leave Hyper-Threading enabled and wait for a BIOS mitigation to trickle out. Only those running latency-sensitive, mission-critical workloads should consider disabling it — and even then, the performance penalty is real. The real takeaway? Intel&#8217;s errata sheet is growing longer with each generation, and buyers should factor silicon maturity into their purchasing decisions. For now, keep your BIOS updated, monitor vendor announcements, and do not panic.</p>
+
+
+
+<p class="wp-block-paragraph"></p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://www.pcpulses.com/intel-hyper-threading-bug-hits-12th-to-14th-gen-cpus-no-silicon-fix-planned-bios-workaround-possible/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+	</channel>
+</rss>
