@@ -212,6 +212,19 @@
         .x-choose, .x-pcard, .x-iconbtn, .x-sum__btn, .x-toast, .x-fpanel > summary::before, .x-alt summary::before { transition: none !important; }
       }
       @media print { .x-bar, .nav, .x-picker, .x-toast, .links, button, .x-altrow { display: none !important; } }
+      /* PCP fix 2026-12-20: clickable-looking buttons + picker fits the visible screen when embedded */
+      #build-rows .links .btn, .x-add { cursor: pointer; border: 1.5px solid #FF4255; color: #FF4255; background: #fff; font-weight: 600; box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease, transform 160ms ease; }
+      #build-rows .links .btn[data-pick] { background: #FF4255; color: #fff; }
+      #build-rows .links .btn:hover, .x-add:hover { background: #FF4255; color: #fff; box-shadow: 0 3px 10px rgb(255 66 85 / 0.35); transform: translateY(-1px); }
+      #build-rows .links .btn[data-pick]:hover { background: #e3293d; border-color: #e3293d; }
+      #build-rows .links .btn:active, .x-add:active, .x-choose:active { transform: translateY(0); box-shadow: none; }
+      .x-choose { cursor: pointer; border: 1.5px solid #FF4255; background: #fff5f6; color: #c81e33; box-shadow: 0 1px 2px rgb(0 0 0 / 0.06); transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease; }
+      .x-choose svg { color: #FF4255; }
+      .x-choose:hover { border-color: #FF4255; background: #FF4255; color: #fff; box-shadow: 0 3px 10px rgb(255 66 85 / 0.35); transform: translateY(-1px); }
+      .x-choose:hover svg { color: #fff; }
+      #pk-close { border: 1.5px solid #FF4255; color: #FF4255; background: #fff; }
+      #pk-close:hover { background: #FF4255; color: #fff; }
+      .x-picker::backdrop { cursor: pointer; }
     </style>
     <link rel="stylesheet" href="https://www.pcpulses.com/pc-builder-india/site-integration.css?v=20261129b">
     <link rel="stylesheet" href="https://www.pcpulses.com/pc-builder-india/site-header-hero.css?v=20261129b">
@@ -1311,6 +1324,53 @@
         if (shared) { try { loadCode(shared); } catch (e) { setNames(PRE.balanced); } }
         else if ((Array.isArray(saved) && saved.some(Boolean)) || savedFans.length) setNames((saved || []).filter(Boolean), savedFans); else setNames(PRE.balanced);
       })();
+    </script>
+      <script>
+    /* PCP fix 2026-12-20: inside the page's tall iframe, place dialogs within the part of the frame the visitor can actually see,
+       lock the outer page's scroll while open, and close on a click outside the dialog. */
+    (function () {
+      var fe = null, P = null;
+      try { fe = window.frameElement; P = window.parent; if (fe) P.document; } catch (e) { fe = null; }
+      var dlgs = ["picker", "share"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+      var openCount = 0, savedOv = null;
+      function fit(d) {
+        if (!d.open || !fe) return;
+        var r = fe.getBoundingClientRect(), vh = P.innerHeight || P.document.documentElement.clientHeight;
+        var top = Math.max(0, -r.top), bot = Math.min(r.height, vh - r.top);
+        var avail = Math.max(240, bot - top);
+        var mobile = window.matchMedia("(max-width: 699px)").matches;
+        var m = mobile ? 0 : Math.min(24, Math.max(0, (avail - 400) / 2));
+        d.style.position = "fixed"; d.style.top = (top + m) + "px"; d.style.bottom = "auto";
+        d.style.marginTop = "0"; d.style.marginBottom = "0";
+        d.style.maxHeight = (avail - 2 * m) + "px";
+        if (d.id === "picker") d.style.height = mobile ? avail + "px" : "";
+        if (!d.classList.contains("x-picker--parts")) d.style.overflow = "auto";
+      }
+      function fitAll() { dlgs.forEach(fit); }
+      function lock(on) {
+        if (!fe) return;
+        try {
+          var el = P.document.documentElement;
+          if (on) { if (savedOv === null) savedOv = el.style.overflow || ""; el.style.overflow = "hidden"; }
+          else if (savedOv !== null) { el.style.overflow = savedOv; savedOv = null; }
+        } catch (e) {}
+      }
+      function sync() { openCount = dlgs.filter(function (d) { return d.open; }).length; lock(openCount > 0); fitAll(); }
+      dlgs.forEach(function (d) {
+        new MutationObserver(sync).observe(d, { attributes: true, attributeFilter: ["open"] });
+        d.addEventListener("close", sync);
+        d.addEventListener("click", function (e) {
+          if (e.target !== d) return;
+          var b = d.getBoundingClientRect();
+          if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) {
+            if (d.id === "picker") { var c = document.getElementById("pk-close"); if (c) { c.click(); return; } }
+            if (d.close) d.close(); else d.removeAttribute("open");
+          }
+        });
+      });
+      if (fe) { P.addEventListener("scroll", fitAll, { passive: true }); P.addEventListener("resize", fitAll); }
+      window.addEventListener("resize", fitAll);
+    })();
     </script>
   </body>
 </html><!-- Powered by Staatic (https://staatic.com/) -->
