@@ -225,6 +225,26 @@
       #pk-close { border: 1.5px solid #FF4255; color: #FF4255; background: #fff; }
       #pk-close:hover { background: #FF4255; color: #fff; }
       .x-picker::backdrop { cursor: pointer; }
+      /* PCP 2026-12-20: section nav card under the banner (matches the FPS Calculator page) */
+      .page .main > .nav.glass[data-auto] { display: none !important; }
+      .page .main section.hero.hero, .pc-builder-embedded .page .main section.hero.hero { padding-bottom: 96px !important; }
+      .pcp-bnav { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 1140px; margin: -64px auto 8px; padding: 12px; box-sizing: border-box; background: #fff; border: 1px solid #E6E6E6; border-radius: 16px; box-shadow: 0 12px 32px rgb(39 43 54 / .12); width: calc(100% - 2 * var(--gutter, 16px)); }
+      .pcp-bnav a { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; border: 1px solid transparent; color: #272B36 !important; text-decoration: none !important; cursor: pointer; transition: background-color .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+      .pcp-bnav__icon { flex: 0 0 auto; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #FFF0F0; color: #FF5A5F; transition: background-color .2s ease, color .2s ease; }
+      .pcp-bnav__icon svg { width: 22px; height: 22px; }
+      .pcp-bnav__text { display: flex; flex-direction: column; min-width: 0; text-align: left; }
+      .pcp-bnav__label { font-weight: 700; font-size: 16px; line-height: 1.25; }
+      .pcp-bnav__sub { font-size: 13px; line-height: 1.3; color: #5F5F5F; }
+      .pcp-bnav a:hover, .pcp-bnav a:focus-visible { background: #FFF7F7; border-color: #FFD3D4; transform: translateY(-2px); }
+      .pcp-bnav a:focus-visible { outline: 2px solid #C8102E; outline-offset: 2px; }
+      .pcp-bnav a.is-active { background: #FF5A5F; border-color: #FF5A5F; color: #fff !important; box-shadow: 0 8px 18px rgb(255 90 95 / .35); }
+      .pcp-bnav a.is-active .pcp-bnav__icon { background: rgb(255 255 255 / .2); color: #fff; }
+      .pcp-bnav a.is-active .pcp-bnav__sub { color: rgb(255 255 255 / .9); }
+      @media (max-width: 1024px) { .pcp-bnav { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 767px) { .pcp-bnav { margin-top: -40px; gap: 8px; padding: 8px; } .pcp-bnav a { padding: 10px; gap: 10px; } .pcp-bnav__icon { width: 36px; height: 36px; border-radius: 10px; } .pcp-bnav__label { font-size: 15px; } .page .main section.hero.hero, .pc-builder-embedded .page .main section.hero.hero { padding-bottom: 64px !important; } }
+      @media (max-width: 400px) { .pcp-bnav__sub { display: none; } .pcp-bnav__label { font-size: 14px; white-space: nowrap; } .pcp-bnav a { gap: 8px; padding: 10px 8px; } }
+      @media (prefers-reduced-motion: reduce) { .pcp-bnav a { transition: none; } .pcp-bnav a:hover { transform: none; } }
+      @media print { .pcp-bnav { display: none !important; } }
     </style>
     <link rel="stylesheet" href="https://www.pcpulses.com/pc-builder-india/site-integration.css?v=20261129b">
     <link rel="stylesheet" href="https://www.pcpulses.com/pc-builder-india/site-header-hero.css?v=20261129b">
@@ -258,6 +278,12 @@
           </div>
           <img class="hero__img" src="https://www.pcpulses.com/pc-builder-india/pc-builder-india-banner.webp" alt="White PC case with RGB fans" fetchpriority="high">
         </section>
+        <nav class="pcp-bnav" aria-label="On this page">
+          <a href="#build" data-go="build" class="is-active" aria-current="true"><span class="pcp-bnav__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M10 10h4v4h-4z"/></svg></span><span class="pcp-bnav__text"><span class="pcp-bnav__label">Build</span><span class="pcp-bnav__sub">Pick your parts</span></span></a>
+          <a href="#checks" data-go="checks"><span class="pcp-bnav__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="pcp-bnav__text"><span class="pcp-bnav__label">Checks</span><span class="pcp-bnav__sub">Compatibility</span></span></a>
+          <a href="#pdf" data-act="pdf"><span class="pcp-bnav__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></span><span class="pcp-bnav__text"><span class="pcp-bnav__label">Download</span><span class="pcp-bnav__sub">Save build as PDF</span></span></a>
+          <a href="https://www.pcpulses.com/fps-calculator/" target="_top"><span class="pcp-bnav__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/></svg></span><span class="pcp-bnav__text"><span class="pcp-bnav__label">FPS Calculator</span><span class="pcp-bnav__sub">Estimate game FPS</span></span></a>
+        </nav>
         <header class="nav glass" data-auto></header>
 
         <section class="section" id="build" data-nav="Build">
@@ -1370,6 +1396,29 @@
       });
       if (fe) { P.addEventListener("scroll", fitAll, { passive: true }); P.addEventListener("resize", fitAll); }
       window.addEventListener("resize", fitAll);
+    })();
+    </script>
+      <script>
+    /* PCP 2026-12-20: section nav. Scrolls the outer page when embedded, highlights the section in view. */
+    (function () {
+      var n = document.querySelector(".pcp-bnav"); if (!n) return;
+      var fe = null, P = window; try { fe = window.frameElement; if (fe) { P = window.parent; P.document; } } catch (e) { fe = null; P = window; }
+      var links = [].slice.call(n.querySelectorAll("a[data-go]"));
+      function hdr() { try { var h = P.document.querySelector("header.elementor-location-header"); if (h) return Math.round(h.getBoundingClientRect().height) + 16; } catch (e) {} return 16; }
+      function set(id) { links.forEach(function (a) { var on = a.getAttribute("data-go") === id; a.classList.toggle("is-active", on); if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); }
+      function topOf(el) { var t = el.getBoundingClientRect().top; if (fe) t += fe.getBoundingClientRect().top; return t; }
+      function go(id) { var el = document.getElementById(id); if (!el) return; var y = (P.pageYOffset || 0) + topOf(el) - hdr(); P.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); set(id); }
+      n.addEventListener("click", function (e) {
+        var a = e.target.closest("a"); if (!a) return;
+        if (a.dataset.go) { e.preventDefault(); go(a.dataset.go); }
+        else if (a.dataset.act === "pdf") { e.preventDefault(); var b = document.getElementById("pdf"); if (b) b.click(); }
+      });
+      function spy() {
+        var c = document.getElementById("checks"); if (!c) return;
+        var vh = P.innerHeight || 800, nearEnd = (P.innerHeight + P.pageYOffset) >= P.document.documentElement.scrollHeight - 4;
+        set(nearEnd || topOf(c) < vh * 0.45 ? "checks" : "build");
+      }
+      P.addEventListener("scroll", spy, { passive: true }); if (P !== window) window.addEventListener("scroll", spy, { passive: true });
     })();
     </script>
   </body>
