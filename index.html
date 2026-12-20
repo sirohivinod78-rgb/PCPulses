@@ -2003,9 +2003,15 @@ var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/www.pcpulses.com\/wp-admi
 @keyframes pcpS-wave{from{transform:rotate(-10deg)}to{transform:rotate(28deg)}}
 @keyframes pcpS-hat{from{transform:rotate(-4deg)}to{transform:rotate(6deg)}}
 @keyframes pcpS-glow{from{opacity:.45}to{opacity:1}}
+#pcp-santa .pcpS-beardG{transform-box:fill-box;transform-origin:75% 10%;animation:pcpS-beard 1.2s ease-in-out infinite alternate}
+#pcp-santa .pcpS-tail{transform-box:fill-box;transform-origin:100% 50%;animation:pcpS-tail .6s ease-in-out infinite alternate}
+#pcp-santa .pcpS-stache{transform-box:fill-box;transform-origin:50% 0;animation:pcpS-stache .5s ease-in-out infinite alternate}
+@keyframes pcpS-beard{from{transform:rotate(-3deg) skewX(4deg)}to{transform:rotate(2deg) skewX(-3deg)}}
+@keyframes pcpS-tail{from{transform:translate(0,-2px) scaleX(.9)}to{transform:translate(-3px,3px) scaleX(1.12)}}
+@keyframes pcpS-stache{from{transform:scaleX(1)}to{transform:scaleX(1.06) translateY(.5px)}}
 @media (prefers-reduced-motion:reduce){#pcp-santa{display:none}}
 </style>
-<div id="pcp-santa" aria-hidden="true"><canvas></canvas><div class="pcpS-ride"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 160" aria-hidden="true" focusable="false">
+<div id="pcp-santa" aria-hidden="true"><canvas></canvas><div class="pcpS-ride"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -24 440 184" aria-hidden="true" focusable="false">
 <defs>
 <linearGradient id="pcpS-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0313B"/><stop offset="1" stop-color="#A3121B"/></linearGradient>
 <linearGradient id="pcpS-gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F7D774"/><stop offset="1" stop-color="#C9941F"/></linearGradient>
@@ -2051,23 +2057,30 @@ var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/www.pcpulses.com\/wp-admi
 <path d="M42 24 q5-9 13-2" stroke="#4f3b1d" stroke-width="3" fill="none"/>
 <rect x="56" y="34" width="14" height="12" rx="2" fill="#2E8B57" transform="rotate(-12 63 40)"/><path d="M63 33 v14" stroke="#F7D774" stroke-width="2" transform="rotate(-12 63 40)"/>
 <g class="pcpS-santa">
-<path d="M88 80 Q86 46 110 41 Q138 41 138 78 Z" fill="url(#pcpS-red)"/>
-<path d="M86 78 h54" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-<g class="pcpS-arm"><path d="M132 54 Q152 54 162 74" stroke="url(#pcpS-red)" stroke-width="7.5" stroke-linecap="round" fill="none"/><path d="M158 69 l7 -3" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="162" cy="75" r="4.3" fill="#2a2a2a"/></g>
-<path d="M104 30 Q100 18 112 14 L124 16 Q132 22 131 34 Q128 44 118 45 Q106 44 104 30 Z" fill="url(#pcpS-skin)"/>
-<ellipse cx="105.5" cy="31" rx="3" ry="4" fill="#E9A98B"/>
-<path d="M100 24 Q96 32 100 40 Q104 36 105 28 Z" fill="#F4F4F4"/>
-<path class="pcpS-beard-back" fill="#E4E4E8"><animate attributeName="d" dur="1.3s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M106 34 Q100 48 90 54 Q78 60 62 56 Q78 68 98 66 Q112 70 118 60 Z;M106 34 Q99 46 88 50 Q76 52 58 46 Q74 62 97 64 Q112 70 118 60 Z;M106 34 Q101 50 92 58 Q82 66 66 64 Q82 72 100 68 Q112 70 118 60 Z;M106 34 Q100 48 90 54 Q78 60 62 56 Q78 68 98 66 Q112 70 118 60 Z"/></path>
-<path class="pcpS-beard" fill="url(#pcpS-beard)"><animate attributeName="d" dur="1.3s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M106 32 Q103 46 95 54 Q86 60 70 60 Q84 68 100 66 Q114 74 126 64 Q133 52 132 38 Q124 44 118 44 Q110 42 106 32 Z;M106 32 Q102 44 93 50 Q82 54 64 50 Q80 64 99 63 Q114 73 127 65 Q133 52 132 38 Q124 44 118 44 Q110 42 106 32 Z;M106 32 Q104 48 96 57 Q88 64 74 68 Q88 72 102 68 Q115 75 126 64 Q133 52 132 38 Q124 44 118 44 Q110 42 106 32 Z;M106 32 Q103 46 95 54 Q86 60 70 60 Q84 68 100 66 Q114 74 126 64 Q133 52 132 38 Q124 44 118 44 Q110 42 106 32 Z"/></path>
-<g fill="none" stroke="#C9CBD3" stroke-width="1" stroke-linecap="round" opacity=".8"><path d="M112 46 Q108 58 98 66"><animate attributeName="d" dur="1.3s" repeatCount="indefinite" values="M112 46 Q106 56 92 60;M112 46 Q104 54 88 54;M112 46 Q107 58 94 64;M112 46 Q106 56 92 60"/></path><path d="M120 48 Q118 60 110 68"><animate attributeName="d" dur="1.3s" repeatCount="indefinite" values="M120 48 Q116 60 104 64;M120 48 Q115 58 100 60;M120 48 Q117 61 106 66;M120 48 Q116 60 104 64"/></path><path d="M127 46 Q127 56 122 64"/></g>
-<path d="M118 36 Q112 34 106 40 Q113 41 118 38 Q123 41 131 40 Q127 34 120 35 Z" fill="#fff" stroke="#D8DAE0" stroke-width=".6"><animate attributeName="d" dur="1.3s" repeatCount="indefinite" values="M118 36 Q112 34 104 41 Q113 41 118 38 Q123 41 131 40 Q127 34 120 35 Z;M118 36 Q111 33 102 39 Q112 41 118 38 Q123 41 131 40 Q127 34 120 35 Z;M118 36 Q112 34 104 41 Q113 41 118 38 Q123 41 131 40 Q127 34 120 35 Z"/></path>
-<circle cx="127" cy="31" r="3.2" fill="#E8907A"/><circle cx="126.2" cy="30.2" r="1" fill="#fff" opacity=".6"/>
-<circle cx="121" cy="32" r="3.6" fill="#F08A7A" opacity=".45"/>
-<path d="M120.5 25.5 q2.2 -1.6 4.4 0" stroke="#3a2a22" stroke-width="1.3" stroke-linecap="round" fill="none"/>
-<path d="M118 22.5 q4 -3.5 9 -0.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-<g class="pcpS-hat"><path d="M103 20 Q108 2 132 6 Q144 10 146 22 L131 20 Z" fill="url(#pcpS-red)"/><path d="M112 9 Q122 5 132 8" stroke="#fff" stroke-width="1" opacity=".25" fill="none"/><circle class="pcpS-pom" cx="146.5" cy="22" r="4.6" fill="#fff"/></g>
-<path d="M101 20.5 Q117 15 133 20.5" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>
-<g class="pcpS-wave"><path d="M98 56 Q86 44 80 30" stroke="url(#pcpS-red)" stroke-width="7.5" stroke-linecap="round" fill="none"/><path d="M85 37 l-6 3" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="79" cy="28" r="4.5" fill="#fff"/></g>
+<path d="M86 80 Q84 50 108 44 Q140 42 140 78 Z" fill="url(#pcpS-red)"/>
+<path d="M84 78 h58" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+<g class="pcpS-arm"><path d="M134 56 Q154 56 162 74" stroke="url(#pcpS-red)" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M157 68 l8 -4" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="162" cy="76" r="4.8" fill="#C8141F"/></g>
+<g class="pcpS-beardG">
+<g fill="#DADDE6" class="pcpS-tail"><circle cx="86" cy="56" r="9"/><circle cx="75" cy="60" r="7"/><circle cx="66" cy="61" r="5"/><circle cx="59" cy="60" r="3.4"/></g>
+<g fill="#DADDE6"><circle cx="99" cy="44" r="11"/><circle cx="107" cy="56" r="12"/><circle cx="120" cy="60" r="12"/><circle cx="133" cy="54" r="11"/><circle cx="139" cy="42" r="9"/></g>
+<g fill="#fff" class="pcpS-tail"><circle cx="85" cy="53" r="8.5"/><circle cx="74" cy="57" r="6.5"/><circle cx="65" cy="58" r="4.5"/><circle cx="58" cy="57" r="3"/></g>
+<g fill="#fff"><circle cx="97" cy="40" r="10.5"/><circle cx="106" cy="52" r="11.5"/><circle cx="119" cy="56" r="12"/><circle cx="132" cy="50" r="11"/><circle cx="138" cy="38" r="9.5"/><circle cx="96" cy="28" r="8"/><circle cx="140" cy="27" r="8"/></g>
+</g>
+<circle cx="118" cy="28" r="15" fill="url(#pcpS-skin)"/>
+<circle cx="107.5" cy="33" r="5" fill="#F59A9A" opacity=".85"/><circle cx="128.5" cy="33" r="5" fill="#F59A9A" opacity=".85"/>
+<path d="M107.5 26 q3.5 -4 7 0 M121.5 26 q3.5 -4 7 0" stroke="#4a2b20" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+<ellipse cx="110.5" cy="19.5" rx="5.5" ry="2.8" fill="#fff"/><ellipse cx="125.5" cy="19.5" rx="5.5" ry="2.8" fill="#fff"/>
+<path d="M111 41 Q118 52 125 41 Z" fill="#B3202B"/><ellipse cx="118" cy="46.5" rx="3.6" ry="2" fill="#F58A92"/>
+<g class="pcpS-stache"><ellipse cx="110.5" cy="38" rx="8.5" ry="5" fill="#fff" transform="rotate(14 110.5 38)"/><ellipse cx="125.5" cy="38" rx="8.5" ry="5" fill="#fff" transform="rotate(-14 125.5 38)"/></g>
+<circle cx="118" cy="33" r="4.8" fill="#F08C7C"/><circle cx="116.6" cy="31.6" r="1.5" fill="#fff" opacity=".7"/>
+<g transform="translate(0,-5)"><g class="pcpS-hat">
+<path d="M104 -2 Q92 -12 82 -2 Q78 4 80 10 L88 10 Q90 2 98 2 Z" fill="url(#pcpS-red)"/>
+<path d="M100 14 C98 -10 126 -20 138 -6 C142 0 141 8 139 14 Z" fill="url(#pcpS-red)"/>
+<path d="M110 -6 Q122 -14 134 -6" stroke="#fff" stroke-width="1.4" opacity=".3" fill="none"/>
+<circle class="pcpS-pom" cx="81" cy="12" r="6.5" fill="#fff"/>
+</g>
+<g fill="#fff"><rect x="97" y="9" width="44" height="11" rx="5.5"/><circle cx="100" cy="14" r="6"/><circle cx="138" cy="14" r="6"/><circle cx="110" cy="11" r="5"/><circle cx="124" cy="11" r="5"/></g></g>
+<g class="pcpS-wave"><path d="M98 58 Q84 46 80 32" stroke="url(#pcpS-red)" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M82 39 l-8 2" stroke="#fff" stroke-width="5" stroke-linecap="round"/><ellipse cx="79" cy="26" rx="7.5" ry="8.5" fill="#C8141F"/><ellipse cx="71.5" cy="29" rx="3" ry="4.4" fill="#C8141F" transform="rotate(-30 73 29)"/></g>
 </g>
 <path d="M28 64 Q32 110 72 110 L156 110 Q176 110 180 88 L184 72 L126 78 Q100 80 90 64 Z" fill="url(#pcpS-red)"/>
 <path d="M28 64 Q32 110 72 110 L156 110" stroke="#F7D774" stroke-width="3" fill="none"/>
@@ -2093,7 +2106,7 @@ function frame(now){if(!alive)return;if(!t0)t0=now;var el=now-t0,cyc=DUR+GAP,k=(
 cx.clearRect(0,0,W,H);
 for(var i=0;i<flakes.length;i++){var f=flakes[i];f.s+=.01*f.w;f.y+=f.v;f.x+=Math.sin(f.s)*.5*f.w+.15;if(f.y>H+6||f.x>W+6){var g=mk(false);g.x=Math.random()*W;flakes[i]=g;continue;}
 cx.globalAlpha=f.a;cx.fillStyle="#fff";cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill();if(f.r>2.4){cx.globalAlpha=f.a*.25;cx.beginPath();cx.arc(f.x,f.y,f.r*2.2,0,6.283);cx.fill();}}
-var sw=ride.offsetWidth,sh=sw*160/440;
+var sw=ride.offsetWidth,sh=sw*184/440;
 if(k<=1){var t=ease(k),
 x=bez(-sw*1.1,W*.28,W*.62,W+sw*.15,t),y=bez(-sh*1.2,H*.02,H*.62,H*.30,t),
 t2=Math.min(1,t+.01),dx=bez(-sw*1.1,W*.28,W*.62,W+sw*.15,t2)-x,dy=bez(-sh*1.2,H*.02,H*.62,H*.30,t2)-y,
