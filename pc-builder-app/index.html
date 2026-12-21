@@ -135,6 +135,37 @@
       .x-colour__msg { font-size:.82rem; opacity:.9; }
       .x-colour__msg button { background:none; border:0; color:#e63946; font:inherit; text-decoration:underline; cursor:pointer; padding:0 2px; }
       .x-colnote { color:#b45309; }
+      /* PCP 2026-12-21: polish for the build table, notes and checks */
+      #build .table-wrap { background: #fff; border: 1px solid #E6E8EC; border-radius: 16px; box-shadow: 0 6px 20px rgb(39 43 54 / .06); margin: 0 0 16px; padding: 4px 20px 8px; }
+      #build .table-wrap thead th { font-size: .74rem !important; font-weight: 700 !important; text-transform: uppercase; letter-spacing: .06em; color: #6B7280 !important; padding-top: 14px; padding-bottom: 12px; border-bottom: 1px solid #EEF0F3; }
+      #build-rows .rowhead { font-weight: 700; color: #272B36; }
+      #build-rows .rowhead small { display: inline-block; margin-top: 4px; padding: 1px 8px; border-radius: 999px; background: #F1F3F6; color: #6B7280; font-size: .7rem; font-weight: 600; }
+      #build-rows .x-row__name { font-weight: 600; color: #272B36; }
+      #build-rows .pill { background: #F3F4F6; border-radius: 6px; padding: 2px 8px; font-size: .76rem; color: #4B5563; }
+      @media (min-width: 600px) { #build-rows td.num { font-weight: 700; } }
+      #build-rows .links { gap: 6px; flex-wrap: nowrap; }
+      #build-rows .links .btn { padding: 6px 10px; font-size: .72rem; letter-spacing: .02em; border-radius: 999px; min-height: 0; }
+      #build-rows .x-alt summary { display: inline-flex; min-height: 0; padding: 6px 14px; margin: 0 0 6px; border-radius: 999px; border: 1px solid #FFD3D8; background: #FFF5F6; color: #C81E33; font-size: .82rem; font-weight: 600; transition: background .15s, border-color .15s; }
+      #build-rows .x-alt summary:hover { background: #FFE9EC; border-color: #FF4255; }
+      #build-rows .x-alt[open] summary { margin-bottom: 12px; }
+      #build-rows .x-alt__card { background: #F8F9FB; border: 1px solid #EEF0F3; border-radius: 12px; }
+      #build-rows .x-alt__kind { color: #FF4255; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; font-size: .7rem; }
+      #build > .fineprint, #checks > .fineprint { position: relative; margin: 10px 0 0; max-width: none; padding: 12px 16px 12px 40px; border-radius: 12px; background: #F8F9FB; border: 1px solid #EEF0F3; font-size: .84rem; line-height: 1.5; color: #4B5563; }
+      #build > .fineprint::before, #checks > .fineprint::before { content: "i"; position: absolute; left: 14px; top: 13px; width: 16px; height: 16px; border-radius: 50%; background: #FF4255; color: #fff; font: 700 11px/16px Georgia, serif; text-align: center; }
+      #check-list { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px; margin-top: 8px; }
+      #check-list > li { grid-column: auto !important; position: relative; display: flex !important; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px 14px 20px !important; border: 1px solid #EEF0F3 !important; border-radius: 12px; background: #fff; box-shadow: 0 2px 8px rgb(39 43 54 / .04); }
+      #check-list > li::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 3px; background: #C9CED6; }
+      #check-list > li:has(.chip.x-ok)::before { background: #16A34A; }
+      #check-list > li:has(.chip.x-warn)::before { background: #F59E0B; }
+      #check-list > li:has(.chip.x-fail)::before { background: #DC2626; }
+      #check-list .checklist__item { font-size: .95rem; }
+      #check-list .chip { flex: none; border-radius: 999px; padding: 4px 10px; font-size: .76rem; font-weight: 600; }
+      #check-list .chip.x-ok { background: #ECFDF3; color: #15803D; }
+      #check-list .chip.x-warn { background: #FFFBEB; color: #B45309; }
+      #check-list .chip.x-fail { background: #FEF2F2; color: #B91C1C; }
+      @media (max-width: 760px) { #check-list { grid-template-columns: 1fr !important; } }
+      @media (max-width: 599px) { #build .table-wrap { padding: 4px 14px 8px; margin-inline: 0; } #build-rows .links { flex-direction: row; } #build-rows tr.x-altrow > td { display: block !important; } #build-rows tr.x-altrow > td::before { display: none !important; content: none !important; } }
+
       /* PCP 2026-12-21: grouped control panel above the build table */
       .x-ctl { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px; margin: 8px 0 24px; }
       .x-card { background: #fff; border: 1px solid #E6E8EC; border-radius: 16px; padding: 18px 20px; box-shadow: 0 6px 20px rgb(39 43 54 / .06); min-width: 0; }
