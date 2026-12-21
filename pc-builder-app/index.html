@@ -135,6 +135,53 @@
       .x-colour__msg { font-size:.82rem; opacity:.9; }
       .x-colour__msg button { background:none; border:0; color:#e63946; font:inherit; text-decoration:underline; cursor:pointer; padding:0 2px; }
       .x-colnote { color:#b45309; }
+      /* PCP 2026-12-21: grouped control panel above the build table */
+      .x-ctl { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px; margin: 8px 0 24px; }
+      .x-card { background: #fff; border: 1px solid #E6E8EC; border-radius: 16px; padding: 18px 20px; box-shadow: 0 6px 20px rgb(39 43 54 / .06); min-width: 0; }
+      .x-card--pre { grid-column: 1 / -1; }
+      .x-card__hd { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+      .x-card__hd > div:first-of-type { flex: 1; min-width: 0; }
+      .x-ctl .x-card__hd h3 { margin: 0 !important; font-size: 1.05rem !important; line-height: 1.3 !important; font-weight: 700 !important; color: #272B36; letter-spacing: 0 !important; text-transform: none !important; }
+      .x-ctl .x-card__hd p { margin: 2px 0 0 !important; font-size: .84rem !important; line-height: 1.4 !important; color: #6B7280; }
+      .x-step { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #FFF0F1; color: #FF4255; font-weight: 700; font-size: .85rem; }
+      .x-card__act { display: flex; gap: 8px; flex: none; }
+      .x-act { cursor: pointer; font: inherit; font-size: .84rem; font-weight: 600; padding: 7px 14px; border-radius: 999px; border: 1.5px solid #D9DDE3; background: #fff; color: #272B36; transition: border-color .15s, background .15s, color .15s; }
+      .x-act:hover { border-color: #FF4255; color: #FF4255; }
+      .x-act--pri { background: #FF4255; border-color: #FF4255; color: #fff; }
+      .x-act--pri:hover { background: #e3293d; border-color: #e3293d; color: #fff; }
+      .x-pre { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+      .x-pre__tile { cursor: pointer; text-align: left; display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #E6E8EC; background: #F8F9FB; color: #272B36; font: inherit; transition: border-color .15s, box-shadow .15s, transform .15s, background .15s; min-width: 0; }
+      .x-pre__tile:hover { border-color: #FF4255; background: #fff; box-shadow: 0 6px 16px rgb(255 66 85 / .14); transform: translateY(-1px); }
+      .x-pre__tile[aria-pressed="true"] { border-color: #FF4255; background: #FFF5F6; box-shadow: 0 0 0 1px #FF4255 inset; }
+      .x-pre__name { font-weight: 700; font-size: .95rem; }
+      .x-pre__sub { font-size: .76rem; color: #6B7280; line-height: 1.3; }
+      .x-pre__price { margin-top: 4px; font-weight: 700; color: #FF4255; font-variant-numeric: tabular-nums; }
+      .x-card--tune .x-opt { display: flex; flex-direction: column; gap: 8px; }
+      .x-card--tune .x-opt + .x-opt { margin-top: 16px; }
+      .x-opt__lbl { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #6B7280; }
+      #mode-top.x-mode { margin: 0; display: inline-flex; flex-wrap: nowrap; gap: 2px; padding: 4px; border-radius: 999px; background: #f1f3f6; border: 1px solid #dfe3e9; align-self: flex-start; max-width: 100%; }
+      #mode-top > span { display: none; }
+      #mode-top .x-fchip { border: 0; border-radius: 999px; background: transparent; min-height: 0; padding: 7px 14px; font-size: .88rem; font-weight: 600; color: #374151; box-shadow: none; }
+      #mode-top .x-fchip[aria-pressed="true"] { background: #FF4255; color: #fff; }
+      .x-card--tune .x-colour { margin: 0; align-items: flex-start; }
+      .x-card--tune .x-colour__sw { align-self: flex-start; max-width: 100%; }
+      .x-ctl .x-sum { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; min-height: 0; }
+      .x-stat { position: relative; display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 12px 14px 12px 16px; border-radius: 12px; background: #F8F9FB; border: 1px solid #EEF0F3; font: inherit; color: #272B36; min-width: 0; overflow: hidden; justify-content: flex-start; align-items: stretch; margin: 0; }
+      .x-ctl .x-stat, .x-ctl .x-stat.x-muted, .x-ctl .x-stat.x-ok, .x-ctl .x-stat.x-warn, .x-ctl .x-stat.x-fail { background: #F8F9FB; border: 1px solid #EEF0F3; box-shadow: none; color: #272B36; }
+      .x-ctl button.x-stat:hover { border-color: #FF4255; background: #fff; }
+      .x-stat::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 3px; background: #C9CED6; }
+      .x-stat.x-ok::before { background: #16A34A; } .x-stat.x-warn::before { background: #F59E0B; } .x-stat.x-fail::before { background: #DC2626; }
+      .x-stat--total::before { background: #FF4255; }
+      .x-stat__k { font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #6B7280; }
+      .x-stat__v { font-size: 1.12rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .x-stat--total .x-stat__v { color: #FF4255; }
+      .x-stat__s { font-size: .76rem; color: #6B7280; }
+      button.x-stat { cursor: pointer; transition: border-color .15s, background .15s; }
+      button.x-stat:hover { border-color: #FF4255; background: #fff; }
+      @media (max-width: 1100px) { .x-pre { grid-template-columns: repeat(3, minmax(0, 1fr)); } } @media (min-width: 861px) and (max-width: 1100px) { .x-ctl { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 860px) { .x-ctl { grid-template-columns: 1fr; } }
+      @media (max-width: 560px) { .x-pre { grid-template-columns: repeat(2, minmax(0, 1fr)); } .x-card { padding: 14px; } .x-card__hd { flex-wrap: wrap; } .x-card__act { width: 100%; } .x-act { flex: 1; } .x-colour__sw button, #mode-top .x-fchip { padding: 7px 10px; font-size: .82rem; } }
+
       .x-toggles { display: flex; flex-wrap: wrap; gap: 0 20px; }
       .x-scores { display: grid; gap: 4px; min-width: 150px; }
       .x-score { display: grid; grid-template-columns: 4.6em 1fr 2.6em; align-items: center; gap: 6px; font: var(--type-caption); color: var(--text-secondary); }
@@ -321,19 +368,29 @@
             <h2>Your build, priced and checked.</h2>
             <p class="head__sub">Start from a preset or choose each part. The picker lists every part and flags what doesn't fit.</p>
           </div>
-          <div class="x-fgroup x-mode" role="group" aria-label="Ranking mode" id="mode-top"></div>
-          <div class="x-colour" id="colour-top"><span class="x-colour__lbl">Build colour</span><div class="x-colour__sw" role="radiogroup" aria-label="Build colour"><button type="button" role="radio" data-bcol="any" aria-checked="true">Any</button><button type="button" role="radio" data-bcol="black" aria-checked="false"><i class="x-dot x-dot--b"></i>Black build</button><button type="button" role="radio" data-bcol="white" aria-checked="false"><i class="x-dot x-dot--w"></i>White build</button></div><span class="x-colour__msg" id="colour-msg" aria-live="polite"></span></div>
-          <div class="links" id="presets">
-            <button class="btn" data-preset="budget">Budget preset</button>
-            <button class="btn" data-preset="balanced">Balanced preset</button>
-            <button class="btn" data-preset="high">High-end preset</button>
-            <button class="btn" data-preset="ultra">Intel Core Ultra (LGA1851)</button>
-            <button class="btn" data-preset="i9">Core i9 Extreme (LGA1700)</button>
-            <button class="btn" id="reset">Reset</button>
-            <button class="btn" data-share="1">Share</button>
-          </div>
-          <div class="x-sum" id="sum" role="group" aria-label="Build summary" aria-live="polite">
-            <span class="x-skel__bar x-skel__chip" aria-hidden="true"></span><span class="x-skel__bar x-skel__chip" aria-hidden="true"></span><span class="x-skel__bar x-skel__chip" aria-hidden="true"></span>
+          <div class="x-ctl">
+            <section class="x-card x-card--pre" aria-labelledby="ctl-pre">
+              <header class="x-card__hd"><span class="x-step">1</span><div><h3 id="ctl-pre">Start from a preset</h3><p>Pick a ready build, then change any part.</p></div></header>
+              <div class="x-pre" id="presets">
+                <button class="x-pre__tile" data-preset="budget" data-sub="1080p gaming on a budget">Budget</button>
+                <button class="x-pre__tile" data-preset="balanced" data-sub="1440p sweet spot">Balanced</button>
+                <button class="x-pre__tile" data-preset="high" data-sub="4K gaming &amp; heavy work">High-end</button>
+                <button class="x-pre__tile" data-preset="ultra" data-sub="Intel Core Ultra · LGA1851">Core Ultra</button>
+                <button class="x-pre__tile" data-preset="i9" data-sub="Core i9 · LGA1700">i9 Extreme</button>
+              </div>
+            </section>
+            <section class="x-card x-card--tune" aria-labelledby="ctl-tune">
+              <header class="x-card__hd"><span class="x-step">2</span><div><h3 id="ctl-tune">Tune it</h3><p>How parts are ranked and the look you want.</p></div></header>
+              <div class="x-opt"><span class="x-opt__lbl">Ranking mode</span><div class="x-fgroup x-mode" role="group" aria-label="Ranking mode" id="mode-top"></div></div>
+              <div class="x-opt x-colour" id="colour-top"><span class="x-opt__lbl">Build colour</span><div class="x-colour__sw" role="radiogroup" aria-label="Build colour"><button type="button" role="radio" data-bcol="any" aria-checked="true">Any</button><button type="button" role="radio" data-bcol="black" aria-checked="false"><i class="x-dot x-dot--b"></i>Black build</button><button type="button" role="radio" data-bcol="white" aria-checked="false"><i class="x-dot x-dot--w"></i>White build</button></div><span class="x-colour__msg" id="colour-msg" aria-live="polite"></span></div>
+            </section>
+            <section class="x-card x-card--glance" aria-labelledby="ctl-glance">
+              <header class="x-card__hd"><span class="x-step">3</span><div><h3 id="ctl-glance">Your build at a glance</h3><p>Updates as you change parts.</p></div>
+                <div class="x-card__act"><button class="x-act" id="reset" type="button">Reset</button><button class="x-act x-act--pri" data-share="1" type="button">Share</button></div></header>
+              <div class="x-sum" id="sum" role="group" aria-label="Build summary" aria-live="polite">
+                <span class="x-skel__bar x-skel__chip" aria-hidden="true"></span><span class="x-skel__bar x-skel__chip" aria-hidden="true"></span><span class="x-skel__bar x-skel__chip" aria-hidden="true"></span>
+              </div>
+            </section>
           </div>
           <div class="table-wrap">
             <table>
@@ -658,16 +715,17 @@
         var CHOOSE = { cpu: "a CPU", motherboard: "a motherboard", ram: "memory", gpu: "a graphics card", storage: "storage", psu: "a power supply", case: "a case", cooler: "a CPU cooler", fan: "case fans" };
         function summary(rs) {
           var T = totals(), w = draw(B), ps = B.psu && num(B.psu.specs.wattage), out = [];
+          var tile = function (cls, k, v, sub, tag) { tag = tag || "div"; return "<" + tag + ' class="x-stat ' + cls + '"' + (tag === "button" ? ' type="button" data-goto="checks"' : "") + '><span class="x-stat__k">' + k + '</span><span class="x-stat__v">' + v + "</span>" + (sub ? '<span class="x-stat__s">' + sub + "</span>" : "") + "</" + tag + ">"; };
+          out.push(tile("x-stat--total", "Estimated total", T.sel.length ? inr(T.sum) : "–", T.sel.length ? T.n + " part" + (T.n === 1 ? "" : "s") : "Choose parts"));
           if (w && ps) {
             var hr = Math.round(((ps - w) / ps) * 100);
-            out.push('<span class="chip ' + (hr >= 30 ? "x-ok" : hr >= 10 ? "x-warn" : "x-fail") + '">≈ ' + w + " W draw · " + ps + " W PSU · " + hr + "% headroom</span>");
-          } else out.push('<span class="chip x-muted">' + (w ? "≈ " + w + " W draw · no PSU chosen" : "Power: choose a CPU or GPU") + "</span>");
+            out.push(tile(hr >= 30 ? "x-ok" : hr >= 10 ? "x-warn" : "x-fail", "Power", "≈ " + w + " W", ps + " W PSU · " + hr + "% headroom"));
+          } else out.push(tile("x-muted", "Power", w ? "≈ " + w + " W" : "–", w ? "No PSU chosen" : "Choose a CPU or GPU"));
           var f = rs.filter(function (x) { return x.l === 2; }).length, wn = rs.filter(function (x) { return x.l === 1; }).length;
           var ct = !rs.length ? "No checks yet" : f ? f + " issue" + (f > 1 ? "s" : "") : wn ? wn + " warning" + (wn > 1 ? "s" : "") : "All compatible";
-          out.push('<button type="button" class="chip x-sum__btn ' + (!rs.length ? "x-muted" : f ? "x-fail" : wn ? "x-warn" : "x-ok") + '" data-goto="checks" aria-label="' + ct + ', go to compatibility checks">' + ct + "</button>");
+          out.push(tile(!rs.length ? "x-muted" : f ? "x-fail" : wn ? "x-warn" : "x-ok", "Checks", ct, "See details ›", "button"));
           var sc = function (m) { var v = [B.cpu, B.gpu].filter(function (p) { return p && p.perf; }).map(function (p) { return p.perf[m]; }); return v.length ? Math.round(Math.min.apply(null, v)) : "—"; };
-          out.push('<span class="chip x-muted">Build score · Gaming <b>' + sc("gaming") + "</b> · Creator <b>" + sc("creator") + "</b></span>");
-          out.push('<span class="chip x-muted">Estimated total <b>' + (T.sel.length ? inr(T.sum) : "–") + "</b></span>");
+          out.push(tile("x-muted", "Build score", "Gaming " + sc("gaming"), "Creator " + sc("creator") + " of 100"));
           return out.join("");
         }
 
@@ -927,7 +985,8 @@
           var names = PRE[btn.dataset.preset];
           if (!names) return;
           var keep = B; B = namesTo(names); var T = totals(); B = keep;
-          if (T.n) btn.textContent = btn.textContent + " · " + inr(T.sum);
+          var nm = btn.textContent;
+          btn.innerHTML = '<span class="x-pre__name">' + h(nm) + '</span><span class="x-pre__sub">' + h(btn.dataset.sub || "") + '</span><span class="x-pre__price">' + (T.n ? inr(T.sum) : "") + "</span>";
         });
 
         // PCP 2026-12-21: Build colour. Case, cooler, fans, RAM, GPU and PSU follow it; CPU, board and storage stay open.
