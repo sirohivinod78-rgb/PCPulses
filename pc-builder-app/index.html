@@ -120,6 +120,21 @@
       .x-alt__card .btn { align-self: flex-start; margin-top: auto; }
       .x-alt__card .x-alt__price { margin-bottom: 6px; }
       .x-mode { margin-bottom: 12px; }
+      .x-colour { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:0 0 14px; }
+      .x-colour__lbl { font-size:.85rem; font-weight:600; opacity:.85; }
+      .x-colour__sw { display:inline-flex; padding:4px; border-radius:999px; background:#f1f3f6; border:1px solid #dfe3e9; gap:2px; }
+      .x-colour__sw button { display:inline-flex; align-items:center; gap:7px; border:0; background:transparent; color:#374151; font:inherit; font-size:.88rem; font-weight:600; padding:7px 14px; border-radius:999px; cursor:pointer; transition:background .2s,color .2s,box-shadow .2s; }
+      .x-colour__sw button:hover { color:#111827; background:rgba(0,0,0,.05); }
+      .x-colour__sw button[aria-checked="true"][data-bcol="any"] { background:#e63946; color:#fff; }
+      .x-colour__sw button[aria-checked="true"][data-bcol="black"] { background:#05070b; color:#fff; box-shadow:0 0 0 1px #6b7280 inset; }
+      .x-colour__sw button[aria-checked="true"][data-bcol="white"] { background:#fff; color:#111827; box-shadow:0 1px 4px rgba(0,0,0,.18), 0 0 0 1px #d1d5db inset; }
+      .x-colour__sw button:focus-visible { outline:2px solid #e63946; outline-offset:2px; }
+      .x-dot { width:12px; height:12px; border-radius:50%; display:inline-block; }
+      .x-dot--b { background:#05070b; border:1.5px solid #9ca3af; }
+      .x-dot--w { background:#fff; border:1.5px solid #9ca3af; }
+      .x-colour__msg { font-size:.82rem; opacity:.9; }
+      .x-colour__msg button { background:none; border:0; color:#e63946; font:inherit; text-decoration:underline; cursor:pointer; padding:0 2px; }
+      .x-colnote { color:#b45309; }
       .x-toggles { display: flex; flex-wrap: wrap; gap: 0 20px; }
       .x-scores { display: grid; gap: 4px; min-width: 150px; }
       .x-score { display: grid; grid-template-columns: 4.6em 1fr 2.6em; align-items: center; gap: 6px; font: var(--type-caption); color: var(--text-secondary); }
@@ -292,6 +307,7 @@
             <p class="head__sub">Start from a preset or choose each part. The picker lists every part and flags what doesn't fit.</p>
           </div>
           <div class="x-fgroup x-mode" role="group" aria-label="Ranking mode" id="mode-top"></div>
+          <div class="x-colour" id="colour-top"><span class="x-colour__lbl">Build colour</span><div class="x-colour__sw" role="radiogroup" aria-label="Build colour"><button type="button" role="radio" data-bcol="any" aria-checked="true">Any</button><button type="button" role="radio" data-bcol="black" aria-checked="false"><i class="x-dot x-dot--b"></i>Black build</button><button type="button" role="radio" data-bcol="white" aria-checked="false"><i class="x-dot x-dot--w"></i>White build</button></div><span class="x-colour__msg" id="colour-msg" aria-live="polite"></span></div>
           <div class="links" id="presets">
             <button class="btn" data-preset="budget">Budget preset</button>
             <button class="btn" data-preset="balanced">Balanced preset</button>
@@ -664,7 +680,7 @@
           if ((cat === "cpu" || cat === "gpu") && p.perf) {
             var ps = score(p), byKey = {};
             P.forEach(function (q) {
-              if (q.category !== cat || q.id === p.id || !q.perf) return;
+              if (q.category !== cat || q.id === p.id || !q.perf || !colOk(q, cat)) return;
               var o = best(q);
               if (!o) return;
               var b2 = Object.assign({}, B); b2[cat] = q;
@@ -680,7 +696,7 @@
             return { up: up, down: down };
           }
           P.forEach(function (q) {
-            if (q.category !== cat || q.id === p.id) return;
+            if (q.category !== cat || q.id === p.id || !colOk(q, cat)) return;
             var o = best(q);
             if (!o) return;
             var b2 = Object.assign({}, B); b2[cat] = q;
@@ -815,7 +831,7 @@
             var iss = rs.filter(function (x) { return x.l && x.fi === i; });
             return "<tr>" + head(i ? "Case fan " + (i + 1) : CN.fan, i ? "" : "Optional") +
               '<td data-label="Choice"><div class="x-row">' + thumb(p, 1) + '<div class="x-row__main"><span class="x-row__name" title="' + h(p.name + " · " + spec(p)) + '">' + nm + "</span>" + keySpecs(p) +
-              iss.map(function (x) { return "<small>" + LV[x.l] + ": " + h(x.d) + "</small>"; }).join("") +
+              iss.map(function (x) { return "<small>" + LV[x.l] + ": " + h(x.d) + "</small>"; }).join("") + colNote(p, "fan") +
               '<div class="x-qty" role="group" aria-label="Quantity of ' + nm + '"><button type="button" class="x-iconbtn" data-fq="' + i + '" data-d="-1" aria-label="One fewer"' + (f.q <= 1 ? " disabled" : "") + ">" + MINUS + '</button><span class="x-qty__n" aria-live="polite">' + f.q + '</span><button type="button" class="x-iconbtn" data-fq="' + i + '" data-d="1" aria-label="One more"' + (f.q >= FQMAX ? " disabled" : "") + ">" + PLUS + "</button></div>" +
               "</div></div></td>" +
               '<td class="' + (p.price != null ? "num" : "muted") + '" data-label="Price">' + fanPriceHtml(f) + findLink(p) + "</td>" +
@@ -847,7 +863,7 @@
                 (cat === "cpu" || cat === "gpu" ? "<small>" + (p.perf ? "Gaming " + Math.round(p.perf.gaming) + " · Creator " + Math.round(p.perf.creator) + " of 100" : "Score —") + "</small>" : "") +
                 iss.map(function (x) { return '<small class="' + (x.l > 1 ? "x-issue" : "") + '">' + LV[x.l] + ": " + h(x.d) + "</small>"; }).join("") +
                 unv.map(function (x) { return '<small class="x-soft">Not verified: ' + h(x.t.toLowerCase()) + "</small>"; }).join("") +
-                [p.notes, p.specs.notes].filter(function (n) { return typeof n === "string" && n.trim(); }).map(function (n) { return "<small>" + h(n) + "</small>"; }).join("") + "</div></div>" : '<button type="button" class="x-choose" data-pick="' + cat + '">' + (ICON[cat] || ICON._) + "Choose " + CHOOSE[cat] + "</button>") + "</td>" + cells +
+                colNote(p, cat) + [p.notes, p.specs.notes].filter(function (n) { return typeof n === "string" && n.trim(); }).map(function (n) { return "<small>" + h(n) + "</small>"; }).join("") + "</div></div>" : '<button type="button" class="x-choose" data-pick="' + cat + '">' + (ICON[cat] || ICON._) + "Choose " + CHOOSE[cat] + "</button>") + "</td>" + cells +
               "<td>" + (p ? '<div class="links"><button class="btn" data-pick="' + cat + '" aria-label="Change ' + CN[cat] + '">Change</button>' +
               '<button class="btn" data-clear="' + cat + '" aria-label="Remove ' + CN[cat] + '">Remove</button></div>' : "") + "</td></tr>" + altRow + (cat === "case" ? fanRows(rs) : "");
           }).join("");
@@ -897,6 +913,77 @@
           var keep = B; B = namesTo(names); var T = totals(); B = keep;
           if (T.n) btn.textContent = btn.textContent + " · " + inr(T.sum);
         });
+
+        // PCP 2026-12-21: Build colour. Case, cooler, fans, RAM, GPU and PSU follow it; CPU, board and storage stay open.
+        var BC = "any", CCAT = { case: 1, cooler: 1, fan: 1, ram: 1, gpu: 1, psu: 1 };
+        try { BC = localStorage.getItem("pcb-colour") || "any"; } catch (e) {}
+        if (["any", "black", "white"].indexOf(BC) < 0) BC = "any";
+        function tone(p) {
+          if (p._tone) return p._tone;
+          var t = (String(p.specs.color || "") + " " + p.name).toLowerCase().replace(/80\s*(\+|plus)\s*white/g, ""), w = /\bwhite\b|panda|\bsnow\b/.test(t), b = /\bblack\b|panda/.test(t);
+          var c = String(p.specs.color || "").toLowerCase(), o = !!c && !/black|white|panda/.test(c) && !w && !b;
+          return (p._tone = { w: w, b: b, o: o });
+        }
+        function colOk(p, cat) {
+          if (BC === "any" || !CCAT[cat || p.category]) return true;
+          var t = tone(p);
+          return BC === "white" ? t.w : !t.o && (t.b || !t.w);
+        }
+        var CWORD = { black: "black", white: "white" };
+        function colNote(p, cat) { return p && !colOk(p, cat) ? '<small class="x-colnote">Not ' + CWORD[BC] + ': tap Change for ' + CWORD[BC] + " options</small>" : ""; }
+        // Swap each part that clashes with the colour for the matching part closest in price that still passes the checks.
+        function swapPick(cat, p, bf) {
+          var pp = num(p.price) || 0, bestQ = null, bd = 1e12;
+          var base = checks(B).filter(function (x) { return x.l === 1 && x.cats.indexOf(cat) > -1; }).length;
+          P.forEach(function (q) {
+            if (q.category !== cat || q.price == null || !colOk(q, cat)) return;
+            if (cat === "fan" && num(q.specs.size_mm) !== num(p.specs.size_mm)) return;
+            var b2 = bf(q), r = checks(b2).filter(function (x) { return x.l && x.cats.indexOf(cat) > -1; });
+            if (r.some(function (x) { return x.l === 2; }) || r.length > base) return;
+            var d = Math.abs(q.price - pp) + (q.price < pp * 0.6 ? pp : 0);
+            if (cat === "gpu") {
+              var sameChip = (p.perf && q.perf && p.perf.key === q.perf.key) || (String(q.specs.chipset || "").toLowerCase() === String(p.specs.chipset || "").toLowerCase() && !!p.specs.chipset);
+              if (sameChip && num(q.specs.vram_gb) !== num(p.specs.vram_gb)) d += 1e7;
+              var sp = score(p), sq = score(q);
+              d = (sameChip ? d - Math.abs(q.price - pp) - (q.price < pp * 0.6 ? pp : 0) : d + 1e9 + (sp != null && sq != null ? Math.abs(sq - sp) * 1e6 : 5e8)) + Math.abs(q.price - pp);
+            }
+            if (d < bd) { bd = d; bestQ = q; }
+          });
+          return bestQ;
+        }
+        var UNDO = null;
+        function setColour(v) {
+          BC = v; try { localStorage.setItem("pcb-colour", v); } catch (e) {}
+          [].forEach.call(document.querySelectorAll("[data-bcol]"), function (b) { b.setAttribute("aria-checked", String(b.dataset.bcol === v)); });
+          var msg = $("colour-msg"), n = 0, miss = 0;
+          UNDO = null; msg.innerHTML = "";
+          if (v !== "any") {
+            var snap = { names: C.map(function (c) { return B[c] ? B[c].name : null; }).filter(Boolean), fl: fans(B).map(function (f) { return [f.p.name, f.q]; }) };
+            C.forEach(function (cat) {
+              var p = B[cat];
+              if (!p || colOk(p, cat)) return;
+              var q = swapPick(cat, p, function (q) { var b2 = Object.assign({}, B); b2[cat] = q; return b2; });
+              if (q) { B[cat] = q; n++; } else miss++;
+            });
+            var L = fans(B).slice();
+            L.forEach(function (f, i) {
+              if (colOk(f.p, "fan")) return;
+              var q = swapPick("fan", f.p, function (q) { var b2 = Object.assign({}, B), L2 = L.slice(); L2[i] = { p: q, q: f.q }; b2.fans = L2; b2._fi = i; return b2; });
+              if (q) { L[i] = { p: q, q: f.q }; n++; } else miss++;
+            });
+            if (n) { B.fans = L; UNDO = snap; }
+            msg.innerHTML = n ? "Swapped " + n + " part" + (n > 1 ? "s" : "") + " to " + v + (miss ? ", " + miss + " had no " + v + " match" : "") + '. <button type="button" data-bundo="1">Undo</button>' :
+              miss ? miss + " part" + (miss > 1 ? "s have" : " has") + " no " + v + " match yet" : "Pickers now show " + v + " parts";
+          }
+          render(); if ($("picker").open) renderPicker();
+        }
+        document.addEventListener("click", function (e) {
+          var t = e.target.closest && e.target.closest("[data-bcol],[data-bundo]");
+          if (!t) return;
+          if (t.dataset.bundo) { var u = UNDO; UNDO = null; $("colour-msg").innerHTML = ""; if (u) setNames(u.names, u.fl); return; }
+          if (t.dataset.bcol !== BC) setColour(t.dataset.bcol);
+        });
+        setTimeout(function () { [].forEach.call(document.querySelectorAll("[data-bcol]"), function (b) { b.setAttribute("aria-checked", String(b.dataset.bcol === BC)); }); if (BC !== "any") { render(); } }, 0);
 
         var cur = null, FI = -1;
         // Picker build: for fans, the candidate replaces the edited entry (or joins the list) at its quantity.
@@ -1013,6 +1100,7 @@
         function hit(s, v) { return Array.isArray(v) ? v.some(function (x) { return s.indexOf(x) > -1; }) : s.indexOf(v) > -1; }
         function fMatch(p, cat) {
           var F = getF(cat), toks = F.q.toLowerCase().split(/\s+/).filter(Boolean);
+          if (!colOk(p, cat)) return false;
           if (F.min != null || F.max != null) { var pr = num(p.price); if (pr == null || (F.min != null && pr < F.min) || (F.max != null && pr > F.max)) return false; }
           return toks.every(function (t) { return p._q.indexOf(t) > -1; }) &&
             groups(cat).every(function (G) { var s = F.sel[G.g]; return !s || !s.length || hit(s, G.v(p)); });
@@ -1085,7 +1173,7 @@
           var na = nActive(cur);
           $("pk-fsum").textContent = "Filters" + (na ? " (" + na + " active)" : "");
           $("pk-clear").innerHTML = na || getF(cur).q ? '<button type="button" class="link x-clear" data-fclear="1">Clear all</button>' : "";
-          $("pk-count").textContent = shown.toLocaleString("en-IN") + " part" + (shown === 1 ? "" : "s") + (shown < total ? " of " + total.toLocaleString("en-IN") : "");
+          $("pk-count").textContent = shown.toLocaleString("en-IN") + " part" + (shown === 1 ? "" : "s") + (shown < total ? " of " + total.toLocaleString("en-IN") : "") + (BC !== "any" && CCAT[cur] ? " · " + CWORD[BC] + " build" : "");
         }
         function renderPicker() {
           var only = $("pk-compat").checked, hidden = 0, isRam = cur === "ram", perf = cur === "cpu" || cur === "gpu";
