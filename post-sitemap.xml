@@ -1,36 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="https://www.pcpulses.com/main-sitemap.xsl"?>
 <urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd http://www.google.com/schemas/sitemap-image/1.1 http://www.google.com/schemas/sitemap-image/1.1/sitemap-image.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 	<url>
-		<loc>https://www.pcpulses.com/amd-radeon-vbios-flaws-rx-7000-gets-a-fix-rx-5000-and-rx-6000-dont/</loc>
-		<lastmod>2026-12-22T04:12:15+00:00</lastmod>
+		<loc>https://www.pcpulses.com/building-a-%e2%82%b93-12-lakh-white-argb-gaming-pc-in-2026/</loc>
+		<lastmod>2026-12-22T06:26:08+00:00</lastmod>
 	</url>
 	<url>
-		<loc>https://www.pcpulses.com/summary/</loc>
-		<lastmod>2026-12-21T14:15:31+00:00</lastmod>
-	</url>
-	<url>
-		<loc>https://www.pcpulses.com/nvidia-rtx-3070-ti-returns-with-repurposed-dies/</loc>
-		<lastmod>2026-12-20T11:50:08+00:00</lastmod>
-	</url>
-	<url>
-		<loc>https://www.pcpulses.com/lenovo-yoga-tab-gen-2-india-launch/</loc>
-		<lastmod>2026-12-20T11:33:53+00:00</lastmod>
+		<loc>https://www.pcpulses.com/hp-confirms-amd-zen-6-mobile-processors-will-power/</loc>
+		<lastmod>2026-12-22T06:23:58+00:00</lastmod>
 	</url>
 	<url>
 		<loc>https://www.pcpulses.com/gigabyte-teases-mini-itx-z990-board-with-ssd-riser/</loc>
-		<lastmod>2026-12-20T11:26:46+00:00</lastmod>
+		<lastmod>2026-12-22T06:18:40+00:00</lastmod>
 	</url>
 	<url>
 		<loc>https://www.pcpulses.com/seagate-sells-out-2027-hdd-production/</loc>
-		<lastmod>2026-12-20T11:22:45+00:00</lastmod>
+		<lastmod>2026-12-22T06:16:44+00:00</lastmod>
 	</url>
 	<url>
-		<loc>https://www.pcpulses.com/hp-confirms-amd-zen-6-mobile-processors-will-power-the-elitebook-x-g3a-by-summer-2027-alongside-intel-nova-lake-variants-heres-the-full-timeline/</loc>
-		<lastmod>2026-12-12T05:37:34+00:00</lastmod>
+		<loc>https://www.pcpulses.com/lenovo-yoga-tab-gen-2-india-launch/</loc>
+		<lastmod>2026-12-22T06:13:40+00:00</lastmod>
 	</url>
 	<url>
-		<loc>https://www.pcpulses.com/building-a-%e2%82%b93-12-lakh-white-argb-gaming-pc-in-2026-the-ultimate-component-breakdown/</loc>
-		<lastmod>2026-12-11T11:05:09+00:00</lastmod>
+		<loc>https://www.pcpulses.com/nvidia-rtx-3070-ti-returns-with-repurposed-dies/</loc>
+		<lastmod>2026-12-22T06:11:17+00:00</lastmod>
+	</url>
+	<url>
+		<loc>https://www.pcpulses.com/ryzen-7-9800x3d-all-white-gaming-build/</loc>
+		<lastmod>2026-12-22T06:06:25+00:00</lastmod>
+	</url>
+	<url>
+		<loc>https://www.pcpulses.com/amd-radeon-vbios-flaws-rx-7000-gets-a-fix-rx-5000-and-rx-6000-dont/</loc>
+		<lastmod>2026-12-22T05:56:53+00:00</lastmod>
 	</url>
 	<url>
 		<loc>https://www.pcpulses.com/intel-hyper-threading-bug-hits-12th-to-14th-gen-cpus-no-silicon-fix-planned-bios-workaround-possible/</loc>
