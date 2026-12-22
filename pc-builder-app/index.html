@@ -415,7 +415,7 @@
                 <button class="x-pre__tile" data-preset="balanced" data-sub="1440p sweet spot">Balanced</button>
                 <button class="x-pre__tile" data-preset="high" data-sub="4K gaming &amp; heavy work">High-end</button>
                 <button class="x-pre__tile" data-preset="ultra" data-sub="Intel Core Ultra &middot; LGA1851">Core Ultra</button>
-                <button class="x-pre__tile" data-preset="i9" data-sub="Core i9 &middot; LGA1700">i9 Extreme</button>
+                <button class="x-pre__tile" data-preset="i9" data-sub="Core i9 &middot; white showcase">i9 Extreme</button>
               </div>
             </section>
             <section class="x-card x-card--tune" aria-labelledby="ctl-tune">
@@ -677,7 +677,7 @@
           balanced: ["Intel Core i5-14400F", "MSI B760M Gaming Plus WiFi (DDR5)", "ADATA XPG Lancer Blade RGB 32GB (2x16GB) DDR5-6000 CL30 (AX5U6000C3016G-DTLABRBK)", "GIGABYTE GeForce RTX 5060 Ti WINDFORCE MAX OC 16G (GV-N506TWF2MAX OC-16GD)", "Samsung 990 EVO Plus 1TB (MZ-V9S1T0BW)", "MSI MAG A650BN", "NZXT H5 Flow (2024) Mid Tower (White, CC-H52FW-01)", "Cooler Master Hyper 212 Spectrum V3 ARGB", "Corsair RS120 ARGB White 120mm PWM Cabinet Fan (Triple Pack)"],
           high: ["AMD Ryzen 7 7800X3D", "MSI B850 Gaming Plus WiFi", "G.Skill Trident Z5 Neo RGB 64GB (2x32GB) DDR5-6000 CL36 (F5-6000J3636F32GX2-TZ5NR)", "GIGABYTE GeForce RTX 5070 Ti WINDFORCE OC SFF 16G (GV-N507TWF3OC-16GD)", "WD Black SN7100 2TB (WDS200T4X0E)", "Corsair RM850e (ATX 3.1, CP-9020296)", "Lian Li Lancool 216 ARGB Mid Tower (Black)", "Cooler Master MasterLiquid 360L Core ARGB", "Cooler Master MasterFan MF120 Halo ARGB Cabinet Fan (Triple Pack)"],
           ultra: ["Intel Core Ultra 7 265K", "Gigabyte Z890 Eagle WiFi7 Plus", "ADATA XPG Lancer Blade RGB 32GB (2x16GB) DDR5-6000 CL30 (AX5U6000C3016G-DTLABRBK)", "GIGABYTE GeForce RTX 5070 EAGLE OC SFF 12G (GV-N5070EAGLE OC-12GD)", "Samsung 990 Pro 1TB (MZ-V9P1T0BW)", "MSI MAG A750GL PCIE5", "Lian Li Lancool 216 ARGB Mid Tower (Black)", "Arctic Liquid Freezer III Pro 360 (Black, ACFRE00180A)"],
-          i9: ["Intel Core i9-14900K", "MSI MAG Z790 Tomahawk WiFi", "ADATA XPG Lancer Blade RGB 32GB (2x16GB) DDR5-6000 CL30 (AX5U6000C3016G-DTLABRBK)", "MSI GeForce RTX 5080 16G Ventus 3X OC (G5080-16V3C)", "Samsung 990 Pro 2TB (MZ-V9P2T0BW)", "Corsair RM1000e", "Lian Li Lancool 216 ARGB Mid Tower (Black)", "Arctic Liquid Freezer III Pro 360 (Black, ACFRE00180A)", "Lian Li UNI Fan SL Wireless ARGB 120mm Cabinet Fan, Triple Pack"]
+          i9: ["Intel Core i9-14900K", "ASUS ROG Strix Z790-E Gaming WiFi", "Corsair Dominator Titanium RGB 32GB (2x16GB) DDR5-7200 CL34 White (CMP32GX5M2X7200C34W)", "INNO3D RTX 5070 Ti X3 OC White 16GB (N507T3-16D7X-376068W)", "Samsung 990 EVO Plus 1TB (MZ-V9S1T0BW)", "Asus ROG Thor 1000P2 1000 Watt 80 Plus Platinum (ROG-THOR-1000P2-GAMING)", "Lian Li O11 Dynamic EVO XL ARGB White E-ATX Full Tower Case [G99-O11DEXL-W-IN]", "ASUS ROG Ryujin III 360 ARGB 360mm (White) (ROG-RYUJIN-III-360-ARGB-WHITE)", ["Lian Li UNI Fan SL-Infinity 140 RGB White Cabinet Fan (Single Pack)", 7]]
         };
         var $ = function (s) { return document.getElementById(s); };
         var inr = function (n) { return "₹" + n.toLocaleString("en-IN"); };
@@ -1001,7 +1001,7 @@
         // Names in any order; fans (category "fan") join the fan list at quantity 1, or from [name, qty] pairs in fl.
         function namesTo(names, fl) {
           var b = { fans: [] };
-          names.forEach(function (n) { var p = P.find(function (q) { return q.name === n; }); if (!p) return; if (p.category === "fan") b.fans.push({ p: p, q: 1 }); else b[p.category] = p; });
+          names.forEach(function (n) { var nq = 1; if (Array.isArray(n)) { nq = Math.max(1, Math.min(FQMAX, Math.round(+n[1]) || 1)); n = n[0]; } var p = P.find(function (q) { return q.name === n; }); if (!p) return; if (p.category === "fan") b.fans.push({ p: p, q: nq }); else b[p.category] = p; });
           (fl || []).forEach(function (e) { var p = Array.isArray(e) && P.find(function (q) { return q.category === "fan" && q.name === e[0]; }); if (p) b.fans.push({ p: p, q: Math.max(1, Math.min(FQMAX, Math.round(+e[1]) || 1)) }); });
           return b;
         }
