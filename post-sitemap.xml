@@ -1,16 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="https://www.pcpulses.com/main-sitemap.xsl"?>
 <urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd http://www.google.com/schemas/sitemap-image/1.1 http://www.google.com/schemas/sitemap-image/1.1/sitemap-image.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 	<url>
+		<loc>https://www.pcpulses.com/building-a-%e2%82%b93-12-lakh-white-argb-gaming-pc-in-2026/</loc>
+		<lastmod>2026-12-30T05:38:24+00:00</lastmod>
+	</url>
+	<url>
+		<loc>https://www.pcpulses.com/ryzen-7-9800x3d-all-white-gaming-build/</loc>
+		<lastmod>2026-12-30T05:26:38+00:00</lastmod>
+	</url>
+	<url>
 		<loc>https://www.pcpulses.com/intel-core-ultra-9-4970k-4870k-bfc-price-leak/</loc>
 		<lastmod>2026-12-28T16:11:53+00:00</lastmod>
 	</url>
 	<url>
 		<loc>https://www.pcpulses.com/ryzen-9-9950x-build-guide-a-premium-productivity-pc/</loc>
 		<lastmod>2026-12-23T03:46:17+00:00</lastmod>
-	</url>
-	<url>
-		<loc>https://www.pcpulses.com/building-a-%e2%82%b93-12-lakh-white-argb-gaming-pc-in-2026/</loc>
-		<lastmod>2026-12-22T06:26:08+00:00</lastmod>
 	</url>
 	<url>
 		<loc>https://www.pcpulses.com/hp-confirms-amd-zen-6-mobile-processors-will-power/</loc>
@@ -31,10 +35,6 @@
 	<url>
 		<loc>https://www.pcpulses.com/nvidia-rtx-3070-ti-returns-with-repurposed-dies/</loc>
 		<lastmod>2026-12-22T06:11:17+00:00</lastmod>
-	</url>
-	<url>
-		<loc>https://www.pcpulses.com/ryzen-7-9800x3d-all-white-gaming-build/</loc>
-		<lastmod>2026-12-22T06:06:25+00:00</lastmod>
 	</url>
 	<url>
 		<loc>https://www.pcpulses.com/amd-radeon-vbios-flaws-rx-7000-gets-a-fix-rx-5000-and-rx-6000-dont/</loc>
