@@ -364,8 +364,20 @@
   <style id="pcp-airbnb">
       /* PCP 2026-12-21: Airbnb palette (Rausch, Babu, Arches, Hof, Foggy) */
       html:root, html:root body { --fill-primary: #FF5A5F; --fill-system-red: #C13515; --fill-system-green: #00A699; --fill-system-orange: #FC642D; --stroke-system-orange: #FC642D26; }
-      #build .head h2, #checks .head h2, .x-bar__fig { color: #484848; }
-      #build .head__sub, #checks .head__sub { color: #767676; }
+      #build .head h2, #checks .head h2, #faq .head h2, .x-bar__fig { color: #484848; }
+      #build .head__sub, #checks .head__sub, #faq .head__sub { color: #767676; }
+      .faq-list { display: grid; gap: 10px; max-width: 960px; }
+      .faq-item { border: 1px solid #EBEBEB; border-radius: 14px; background: #fff; box-shadow: 0 4px 14px rgb(39 43 54 / .05); overflow: hidden; }
+      .faq-item summary { position: relative; display: flex; align-items: center; min-height: 58px; padding: 14px 52px 14px 18px; color: #484848; font-size: 1rem; font-weight: 700; line-height: 1.35; cursor: pointer; list-style: none; }
+      .faq-item summary::-webkit-details-marker { display: none; }
+      .faq-item summary::after { content: "+"; position: absolute; right: 18px; top: 50%; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #FFF0F0; color: #FF5A5F; font-size: 1.25rem; line-height: 1; transform: translateY(-50%); transition: transform .18s ease, background-color .18s ease, color .18s ease; }
+      .faq-item[open] summary::after { content: "\2212"; background: #FF5A5F; color: #fff; }
+      .faq-item summary:hover { background: #FFF7F7; }
+      .faq-item summary:focus-visible { outline: 2px solid #FF5A5F; outline-offset: -3px; }
+      .faq-answer { padding: 0 18px 18px; color: #484848; font-size: .95rem; line-height: 1.65; }
+      .faq-answer p { margin: 0; }
+      .faq-answer a { color: #D9484D; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+      @media (max-width: 599px) { .faq-item summary { min-height: 54px; padding: 13px 48px 13px 16px; } .faq-answer { padding: 0 16px 16px; } }
     </style>
 </head>
   <body>
@@ -464,6 +476,35 @@
           <p class="fineprint">Power estimate: CPU peak draw (turbo power, or TDP &times; 1.35) plus GPU board power plus 3 W per case fan plus 75 W for the rest. Recommended PSU is 30% headroom or the GPU maker's figure, whichever is higher.</p>
         </section>
 
+        <section class="section" id="faq" data-nav="FAQ">
+          <div class="head">
+            <h2>Frequently asked questions</h2>
+            <p class="head__sub">Quick answers about PC Builder India and using your build.</p>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Is PC Builder India free?</summary>
+              <div class="faq-answer"><p>Yes. There's no sign-up and no charge.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Does PC Pulses sell parts?</summary>
+              <div class="faq-answer"><p>No. You buy directly from the store you choose.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Will the builder tell me which power supply I need?</summary>
+              <div class="faq-answer"><p>The builder checks that parts fit together. For the right PSU size, run your CPU and graphics card through our <a href="https://www.pcpulses.com/wattage-calculator/" target="_top">Wattage Calculator</a>.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>How do I know how my build will perform in games?</summary>
+              <div class="faq-answer"><p>Use our <a href="https://www.pcpulses.com/fps-calculator/" target="_top">FPS Calculator</a> to estimate frame rates at 1080p, 1440p and 4K.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Why is a price different on the store's site?</summary>
+              <div class="faq-answer"><p>Stores change prices often. The date beside each price tells you when we last checked it.</p></div>
+            </details>
+          </div>
+        </section>
+
       </main>
 
       <div class="x-bar" role="region" aria-label="Build total" aria-live="polite">
@@ -501,7 +542,7 @@
               <li><a href="#"><span class="pf-chev" aria-hidden="true">&rsaquo;</span>Term Of Service</a></li>
               <li><a href="#"><span class="pf-chev" aria-hidden="true">&rsaquo;</span>Disclaimer</a></li>
               <li><a href="#"><span class="pf-chev" aria-hidden="true">&rsaquo;</span>Credits</a></li>
-              <li><a href="#"><span class="pf-chev" aria-hidden="true">&rsaquo;</span>FAQ</a></li>
+              <li><a href="#faq"><span class="pf-chev" aria-hidden="true">&rsaquo;</span>FAQ</a></li>
             </ul>
           </div>
           <div class="pf-news">
