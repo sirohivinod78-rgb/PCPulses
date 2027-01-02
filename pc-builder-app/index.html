@@ -310,8 +310,9 @@
       .x-pcard__fit { display: grid; gap: 2px; margin-top: 6px; }
       .x-pcard__fit small { display: block; font: var(--type-caption); color: var(--text-secondary); }
       .x-pcard__foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 10px; border-top: 1px solid var(--stroke-secondary); }
-      .x-pchg { display: inline-block; margin-left: 4px; font-size: .85em; line-height: 1; vertical-align: baseline; }
+      .x-pchg { display: inline-block; white-space: nowrap; margin-left: 4px; font-size: .85em; line-height: 1; vertical-align: baseline; }
       .x-pchg--up { color: #FF5A5F; }
+      .x-pchg__pct { margin-left: 2px; font-size: .8em; font-weight: 600; white-space: nowrap; }
       .x-pchg--down { color: var(--fill-system-green, #00A699); }
       .x-pcard__price { font: var(--type-label); font-weight: var(--weight-medium); font-variant-numeric: tabular-nums; }
       .x-pcard.x-dim .x-pcard__name, .x-pcard.x-dim .x-pcard__price { color: var(--text-secondary); }
@@ -737,8 +738,8 @@
         function chg(p) {
           var o = typeof p.prev_price === "number" ? Math.round(p.prev_price) : null;
           if (o == null || p.price == null || o === p.price) return "";
-          var u = p.price > o, d = Math.abs(p.price - o), t = (u ? "Up " : "Down ") + inr(d) + " since last check (was " + inr(o) + ")";
-          return '<span class="x-pchg ' + (u ? "x-pchg--up" : "x-pchg--down") + '" title="' + t + '" aria-label="' + t + '">' + (u ? "▲" : "▼") + "</span>";
+          var u = p.price > o, d = Math.abs(p.price - o), pc = o ? (d / o * 100) : 0, ps = (pc >= 10 ? pc.toFixed(0) : pc.toFixed(1)) + "%", t = (u ? "Up " : "Down ") + inr(d) + " (" + (u ? "+" : "−") + pc.toFixed(1) + "%) since last check (was " + inr(o) + ")";
+          return '<span class="x-pchg ' + (u ? "x-pchg--up" : "x-pchg--down") + '" title="' + t + '" aria-label="' + t + '">' + (u ? "▲" : "▼") + '<span class="x-pchg__pct">' + ps + "</span></span>";
         }
         function findLink(p) { return '<small><a class="link" href="https://www.google.com/search?tbm=shop&amp;q=' + encodeURIComponent(p.name) + '" target="_blank" rel="noopener">Find online</a></small>'; }
         function bars(p) {
